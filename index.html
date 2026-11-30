@@ -1,0 +1,2369 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#141B23">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kings">
+<title>Kings</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#F5EFE6;
+  --surface:#FDF9F2;
+  --surface-2:#EFE7DA;
+  --text:#23303A;
+  --muted:#6E7B85;
+  --line:#11161D;
+  --crown:#11161D;
+  --accent:#3E7C82;
+  --accent-soft:rgba(62,124,130,.14);
+  --danger:#B3564E;
+  --danger-soft:rgba(179,86,78,.16);
+  --gold:#B98A2F;
+  --shadow:0 10px 30px rgba(35,48,58,.12);
+  --r1:#E2B0AF;--r2:#9ECED2;--r3:#D8C0A8;--r4:#A8C0A8;--r5:#D0E3EA;--r6:#B8B0D8;
+  --r7:#EAD9A6;--r8:#E5BFD8;--r9:#C9E0A8;--r10:#A9BCE8;--r11:#F2C6A2;--r12:#C9D2D6;
+}
+html[data-theme="dark"]{
+  --bg:#141B23;
+  --surface:#1B242E;
+  --surface-2:#222D39;
+  --text:#E8EEF2;
+  --muted:#93A1AC;
+  --line:#07090D;
+  --crown:#07090D;
+  --accent:#7FC4CB;
+  --accent-soft:rgba(127,196,203,.16);
+  --danger:#E08A82;
+  --danger-soft:rgba(224,138,130,.2);
+  --gold:#E3C273;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --r1:#9E6B6E;--r2:#5D8B93;--r3:#977E62;--r4:#6B8A6E;--r5:#6E8B98;--r6:#7D74A8;
+  --r7:#A3925C;--r8:#96688C;--r9:#7E9464;--r10:#6C7FB0;--r11:#B08258;--r12:#74808A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+html{height:100dvh}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  -webkit-user-select:none;user-select:none;
+  transition:background .25s ease,color .25s ease;
+}
+button{font-family:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;touch-action:manipulation}
+.screen{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 12px);
+  opacity:0;pointer-events:none;transform:translateY(6px);
+  transition:opacity .2s ease,transform .2s ease;
+}
+.screen.active{opacity:1;pointer-events:auto;transform:none}
+
+/* ---------- buttons ---------- */
+.btn{
+  min-height:48px;min-width:44px;padding:0 26px;border-radius:16px;
+  background:var(--surface);color:var(--text);
+  font-size:17px;font-weight:600;letter-spacing:.01em;
+  box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s ease,opacity .15s ease,background .2s ease;
+}
+.btn:active{transform:scale(.965)}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.ghost{background:transparent;box-shadow:none;color:var(--muted)}
+.btn[disabled]{opacity:.38;pointer-events:none}
+.iconbtn{
+  width:44px;height:44px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--muted);transition:transform .12s ease,color .15s ease,background .2s ease;
+}
+.iconbtn:active{transform:scale(.92)}
+.iconbtn.on{color:var(--accent);background:var(--accent-soft)}
+.iconbtn svg{width:24px;height:24px}
+
+/* ---------- home ---------- */
+#screen-home{justify-content:center;gap:0}
+.logo-crown{width:84px;height:84px;color:var(--accent);margin-bottom:6px}
+h1.game-title{font-size:44px;font-weight:800;letter-spacing:.06em;margin:0 0 4px}
+.tagline{color:var(--muted);font-size:14px;margin:0 0 34px;letter-spacing:.04em}
+.home-actions{display:flex;flex-direction:column;gap:12px;width:min(300px,84vw)}
+.home-actions .btn{width:100%}
+.theme-corner{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px}
+
+/* ---------- setup ---------- */
+.setup-wrap{width:min(420px,94vw);display:flex;flex-direction:column;gap:18px;margin-top:6px}
+.setup-head{display:flex;align-items:center;gap:8px}
+.setup-head h2{font-size:22px;font-weight:700;margin:0;flex:1}
+.field-label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 2px}
+.size-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  min-width:44px;height:44px;padding:0 10px;border-radius:13px;background:var(--surface);
+  font-size:16px;font-weight:700;color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .15s ease,color .15s ease,transform .12s ease;box-shadow:var(--shadow);
+}
+.chip:active{transform:scale(.94)}
+.chip.sel{background:var(--accent);color:var(--bg)}
+.diff-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.diff-btn{
+  height:48px;border-radius:13px;background:var(--surface);box-shadow:var(--shadow);
+  font-size:16px;font-weight:700;color:var(--text);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s ease,transform .12s ease;
+}
+.diff-btn:active{transform:scale(.96)}
+.diff-btn.sel{background:var(--accent);color:var(--bg)}
+.diff-btn.dim{opacity:.32;pointer-events:none}
+.dim-reason{min-height:16px;font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+.seed-row{display:flex;gap:8px}
+.seed-row input{
+  flex:1;min-width:0;height:44px;border-radius:13px;border:none;background:var(--surface);
+  color:var(--text);font-size:15px;padding:0 14px;box-shadow:var(--shadow);
+  font-variant-numeric:tabular-nums;
+}
+.seed-row input::placeholder{color:var(--muted);opacity:.7}
+#setup-start{margin-top:4px}
+
+/* ---------- loading ---------- */
+#screen-loading{justify-content:center;gap:22px}
+.load-crown{width:64px;height:64px;color:var(--accent);animation:crownPulse 1.1s ease-in-out infinite}
+@keyframes crownPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+.load-text{color:var(--muted);font-size:15px}
+
+/* ---------- game ---------- */
+#screen-game{padding-left:10px;padding-right:10px}
+.topbar{
+  width:100%;max-width:640px;display:flex;align-items:center;gap:4px;
+  height:52px;flex:0 0 auto;
+}
+.topbar .title{flex:1;text-align:center;font-size:16px;font-weight:700;letter-spacing:.03em}
+.timer{font-size:15px;font-weight:600;color:var(--muted);min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+.board-wrap{flex:1 1 auto;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;padding:4px 0}
+#board{
+  display:grid;background:var(--line);
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 18px 44px rgba(0,0,0,.28);
+  touch-action:manipulation;
+}
+.cell{position:relative;touch-action:manipulation}
+.cell .dot{
+  position:absolute;left:50%;top:50%;width:19%;height:19%;
+  transform:translate(-50%,-50%) scale(0);border-radius:50%;background:var(--crown);
+  transition:transform .15s ease,opacity .15s ease;opacity:0;
+}
+.cell .dot.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+.cell .king{position:absolute;inset:12%;opacity:0;transform:scale(.4);color:var(--crown);transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .18s ease}
+.cell .king.on{opacity:1;transform:scale(1)}
+.cell .king svg{width:100%;height:100%;display:block}
+.cell.err{background-image:linear-gradient(var(--danger-soft),var(--danger-soft))}
+.cell.hint-cause{box-shadow:inset 0 0 0 3px var(--accent);z-index:2}
+.cell.hint-effect{box-shadow:inset 0 0 0 3px var(--gold);z-index:2}
+.cell.hint-cause.hint-effect{box-shadow:inset 0 0 0 3px var(--accent),inset 0 0 0 6px var(--gold)}
+@keyframes hintPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
+.cell.hint-cause,.cell.hint-effect{animation:hintPulse 1s ease-in-out infinite}
+.cb .cell::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:var(--pat);
+  background-size:26% 26%;
+  background-position:center;
+  background-repeat:repeat;
+}
+.hintbar{
+  width:100%;max-width:640px;flex:0 0 auto;border-radius:16px;background:var(--surface);
+  box-shadow:var(--shadow);padding:12px 14px;margin-bottom:8px;
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+}
+.hintbar.show{opacity:1;transform:none;pointer-events:auto}
+.hintbar .htext{font-size:14.5px;line-height:1.35;margin:0 0 2px}
+.hintbar .htech{font-size:11.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.hintbar .hbtns{display:flex;gap:8px}
+.hintbar .btn{min-height:40px;font-size:14.5px;padding:0 18px;box-shadow:none;background:var(--surface-2)}
+.hintbar .btn.primary{background:var(--accent);color:var(--bg)}
+.botbar{
+  width:100%;max-width:640px;display:flex;align-items:center;justify-content:space-around;
+  flex:0 0 auto;padding-bottom:2px;
+}
+.botbar .iconbtn{width:56px;height:52px;flex-direction:column;gap:2px;font-size:10.5px;font-weight:600;letter-spacing:.05em}
+.botbar .iconbtn svg{width:23px;height:23px}
+
+/* ---------- win ---------- */
+#screen-win{justify-content:center;gap:6px;text-align:center}
+.win-crown{width:88px;height:88px;color:var(--gold);animation:winPop .7s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes winPop{0%{transform:scale(.2) rotate(-16deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+#screen-win h2{font-size:32px;font-weight:800;margin:8px 0 2px;letter-spacing:.04em}
+.win-sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.win-facts{
+  display:grid;grid-template-columns:auto auto;gap:6px 18px;justify-content:center;
+  background:var(--surface);border-radius:18px;padding:16px 26px;box-shadow:var(--shadow);
+  margin-bottom:22px;font-size:15px;
+}
+.win-facts dt{color:var(--muted);text-align:right}
+.win-facts dd{margin:0;font-weight:700;text-align:left;font-variant-numeric:tabular-nums}
+.best-badge{color:var(--gold);font-weight:800}
+.win-actions{display:flex;flex-direction:column;gap:10px;width:min(300px,84vw)}
+.win-actions .btn{width:100%}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-4%;width:8px;height:13px;border-radius:2px;opacity:0;animation:confFall var(--dur) linear var(--delay) forwards}
+@keyframes confFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(108vh) rotate(660deg)}}
+
+/* ---------- stats / settings ---------- */
+.panel{width:min(430px,94vw);flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.panel-head{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.panel-head h2{font-size:22px;font-weight:700;margin:0;flex:1}
+.scrolly{overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.stat-card{background:var(--surface);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat-card h3{margin:0 0 8px;font-size:15px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.stat-line{display:flex;justify-content:space-between;font-size:15px;padding:3px 0;font-variant-numeric:tabular-nums}
+.stat-line b{font-weight:700}
+.set-group{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;min-height:52px}
+.set-row + .set-row{border-top:1px solid var(--surface-2)}
+.set-row .lab{font-size:15.5px;font-weight:600}
+.set-row .sub{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:1px}
+.seg{display:flex;background:var(--surface-2);border-radius:11px;padding:3px}
+.seg button{padding:7px 13px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.seg button.sel{background:var(--accent);color:var(--bg)}
+.toggle{position:relative;width:50px;height:30px;border-radius:15px;background:var(--surface-2);transition:background .18s ease;flex:0 0 auto}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:transform .18s ease,background .18s ease}
+.toggle.on{background:var(--accent)}
+.toggle.on::after{transform:translateX(20px);background:#fff}
+
+/* ---------- modal ---------- */
+.modal-veil{
+  position:absolute;inset:0;background:rgba(7,10,14,.45);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:40;padding:20px;
+}
+.modal-veil.show{opacity:1;pointer-events:auto}
+.modal{
+  width:min(330px,90vw);background:var(--surface);border-radius:20px;padding:22px;
+  box-shadow:var(--shadow);transform:scale(.94);transition:transform .18s ease;
+}
+.modal-veil.show .modal{transform:scale(1)}
+.modal h3{margin:0 0 8px;font-size:18px}
+.modal p{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.4}
+.modal .mbtns{display:flex;gap:10px}
+.modal .btn{flex:1;min-height:44px;font-size:15px;padding:0 10px}
+
+/* ---------- misc ---------- */
+.menu-list{display:flex;flex-direction:column;gap:10px}
+.hidden{display:none!important}
+body.rm *,body.rm *::before,body.rm *::after{animation:none!important;transition:none!important}
+
+/* colorblind patterns per region index */
+.cb .cell[data-g="0"]{--pat:repeating-linear-gradient(45deg,rgba(0,0,0,.14) 0 2px,transparent 2px 7px)}
+.cb .cell[data-g="1"]{--pat:radial-gradient(rgba(0,0,0,.16) 23%,transparent 26%)}
+.cb .cell[data-g="2"]{--pat:repeating-linear-gradient(-45deg,rgba(0,0,0,.14) 0 2px,transparent 2px 7px)}
+.cb .cell[data-g="3"]{--pat:radial-gradient(rgba(0,0,0,.16) 23%,transparent 26%),radial-gradient(rgba(0,0,0,.16) 23%,transparent 26%);background-size:26% 26%,52% 52%}
+.cb .cell[data-g="4"]{--pat:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 2px,transparent 2px 7px)}
+.cb .cell[data-g="5"]{--pat:repeating-linear-gradient(90deg,rgba(0,0,0,.13) 0 2px,transparent 2px 7px)}
+.cb .cell[data-g="6"]{--pat:radial-gradient(circle,rgba(0,0,0,.15) 30%,transparent 34%)}
+.cb .cell[data-g="7"]{--pat:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 2px,transparent 2px 9px)}
+.cb .cell[data-g="8"]{--pat:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 9px)}
+.cb .cell[data-g="9"]{--pat:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 9px)}
+.cb .cell[data-g="10"]{--pat:radial-gradient(rgba(0,0,0,.14) 20%,transparent 24%)}
+.cb .cell[data-g="11"]{--pat:repeating-linear-gradient(30deg,rgba(0,0,0,.12) 0 2px,transparent 2px 8px)}
+</style>
+</head>
+<body>
+<script type="text/js-engine" id="engine-src">/* Kings puzzle engine: seeded generator, exact solution counter,
+   technique-ladder solver (T1..T7), grader and hint engine.
+   Pure functions, no DOM. Runs in Node (tests) and in the app/worker. */
+(function (root, factory) {
+  if (typeof module !== 'undefined' && module.exports) module.exports = factory();
+  else root.KingsEngine = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ---------------- PRNG ----------------
+  function xmur3(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    return function () {
+      h = Math.imul(h ^ (h >>> 16), 2246822507);
+      h = Math.imul(h ^ (h >>> 13), 3266489909);
+      h ^= h >>> 16;
+      return h >>> 0;
+    };
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeRng(seedStr) { return mulberry32(xmur3(seedStr)()); }
+
+  const DIFFS = ['E', 'M', 'H', 'X'];
+  const DIFF_NAMES = { E: 'Easy', M: 'Medium', H: 'Hard', X: 'Hell' };
+  function parseSeed(seed) {
+    const m = /^([5-9]|1[0-2])-([EMHX])-([0-9]+)$/i.exec(String(seed).trim());
+    if (!m) return null;
+    return { n: +m[1], diff: m[2].toUpperCase(), num: m[3] };
+  }
+  function makeSeed(n, diff, num) { return n + '-' + diff + '-' + num; }
+
+  // ---------------- helpers ----------------
+  function neighbors(r, c, n, out) {
+    out.length = 0;
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const rr = r + dr, cc = c + dc;
+        if (rr >= 0 && rr < n && cc >= 0 && cc < n) out.push(rr * n + cc);
+      }
+    }
+    return out;
+  }
+
+  // ---------------- exact solution counter (used by generator + tests) ----
+  function countSolutions(n, region, limit) {
+    limit = limit || 2;
+    const size = n * n;
+    // maxRow[g]: last row containing region g, for pruning
+    const maxRow = new Int8Array(n).fill(-1);
+    for (let r = 0; r < n; r++)
+      for (let c = 0; c < n; c++)
+        if (r > maxRow[region[r * n + c]]) maxRow[region[r * n + c]] = r;
+    let count = 0;
+    const cols = new Int8Array(n).fill(-1);
+    function dfs(r, usedCols, usedRegions) {
+      if (count >= limit) return;
+      if (r === n) { count++; return; }
+      // every unused region must still have cells in remaining rows
+      for (let g = 0; g < n; g++) {
+        if (!(usedRegions & (1 << g)) && maxRow[g] < r) return;
+      }
+      const prev = r > 0 ? cols[r - 1] : -1;
+      for (let c = 0; c < n; c++) {
+        if (usedCols & (1 << c)) continue;
+        if (prev >= 0 && (prev === c || prev === c - 1 || prev === c + 1)) continue;
+        const g = region[r * n + c];
+        if (usedRegions & (1 << g)) continue;
+        cols[r] = c;
+        dfs(r + 1, usedCols | (1 << c), usedRegions | (1 << g));
+        if (count >= limit) { cols[r] = -1; return; }
+      }
+      cols[r] = -1;
+    }
+    dfs(0, 0, 0);
+    return count;
+  }
+
+  // Like countSolutions but returns up to `limit` distinct solutions as Int8Array
+  // column lists (empty array when none).
+  function findSolutions(n, region, limit) {
+    limit = limit || 2;
+    const size = n * n;
+    const maxRow = new Int8Array(n).fill(-1);
+    for (let r = 0; r < n; r++)
+      for (let c = 0; c < n; c++)
+        if (r > maxRow[region[r * n + c]]) maxRow[region[r * n + c]] = r;
+    const out = [];
+    const cols = new Int8Array(n).fill(-1);
+    function dfs(r, usedCols, usedRegions) {
+      if (out.length >= limit) return;
+      if (r === n) { out.push(Int8Array.from(cols)); return; }
+      for (let g = 0; g < n; g++) {
+        if (!(usedRegions & (1 << g)) && maxRow[g] < r) return;
+      }
+      const prev = r > 0 ? cols[r - 1] : -1;
+      for (let c = 0; c < n; c++) {
+        if (usedCols & (1 << c)) continue;
+        if (prev >= 0 && (prev === c || prev === c - 1 || prev === c + 1)) continue;
+        const g = region[r * n + c];
+        if (usedRegions & (1 << g)) continue;
+        cols[r] = c;
+        dfs(r + 1, usedCols | (1 << c), usedRegions | (1 << g));
+        if (out.length >= limit) { cols[r] = -1; return; }
+      }
+      cols[r] = -1;
+    }
+    dfs(0, 0, 0);
+    return out;
+  }
+
+  // Uniqueness repair: find an alternative solution and move one of its king
+  // cells into a neighbouring region. That cell is the alternative's only king
+  // for its region, so the alternative dies; the intended placement is untouched
+  // because its king cells are never moved. A move can also make the cell
+  // eligible for its new region, so each round greedily picks the candidate
+  // move that minimises the resulting solution count.
+  function carveToUnique(n, kings, region, counts, rng, maxEdits) {
+    const total = n * n;
+    let edits = 0;
+    for (;;) {
+      const sols = findSolutions(n, region, 2);
+      if (sols.length < 2) return { ok: true, edits };
+      if (edits >= maxEdits) return { ok: false, edits };
+      // always target the found solution that is not the intended placement
+      const alt = sameCols(sols[0], kings) ? sols[1] : sols[0];
+      const isAltKing = new Uint8Array(total);
+      for (let r = 0; r < n; r++) isAltKing[r * n + alt[r]] = 1;
+      for (let r = 0; r < n; r++) isAltKing[r * n + kings[r]] = 0;
+      const cands = [];
+      for (let i = 0; i < total; i++) if (isAltKing[i]) cands.push(i);
+      for (let i = cands.length - 1; i > 0; i--) {
+        const j = (rng() * (i + 1)) | 0;
+        const t = cands[i]; cands[i] = cands[j]; cands[j] = t;
+      }
+      let moved = false;
+      for (let ci = 0; ci < cands.length && !moved; ci++) {
+        const cell = cands[ci];
+        const g = region[cell];
+        const r = (cell / n) | 0, c = cell % n;
+        const nbrs = [];
+        if (r > 0) nbrs.push(cell - n);
+        if (r < n - 1) nbrs.push(cell + n);
+        if (c > 0) nbrs.push(cell - 1);
+        if (c < n - 1) nbrs.push(cell + 1);
+        for (let i = nbrs.length - 1; i > 0; i--) {
+          const j = (rng() * (i + 1)) | 0;
+          const t = nbrs[i]; nbrs[i] = nbrs[j]; nbrs[j] = t;
+        }
+        for (let k = 0; k < nbrs.length; k++) {
+          const h = region[nbrs[k]];
+          if (h === g) continue;
+          region[cell] = h;
+          counts[g]--; counts[h]++;
+          if (isConnected(n, region, g)) { moved = true; break; }
+          region[cell] = g;
+          counts[g]++; counts[h]--;
+        }
+      }
+      if (!moved) return { ok: false, edits };
+      edits++;
+    }
+  }
+
+  function sameCols(a, b) {
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+
+  // ---------------- technique-ladder solver ----------------
+  // state: cand Uint8Array(n*n) 0/1, placed Uint8Array, kingRegionCounts
+  function newSolverState(n, region) {
+    const st = {
+      n, region,
+      cand: new Uint8Array(n * n).fill(1),
+      placed: new Uint8Array(n * n),
+      placedCount: 0,
+      rowCand: new Int8Array(n), colCand: new Int8Array(n), regCand: new Int8Array(n),
+      rowPlaced: new Uint8Array(n), colPlaced: new Uint8Array(n), regPlaced: new Uint8Array(n),
+      hardest: 0,
+      counts: { T1: 0, T2: 0, T3: 0, T4: 0, T5: 0, T6: 0, T7: 0 },
+      maxDepth: 0
+    };
+    rebuildCounts(st);
+    return st;
+  }
+  function rebuildCounts(s) {
+    const { n, cand, placed, region } = s;
+    s.rowCand.fill(0); s.colCand.fill(0); s.regCand.fill(0);
+    s.rowPlaced.fill(0); s.colPlaced.fill(0); s.regPlaced.fill(0);
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      const i = r * n + c, g = region[i];
+      if (placed[i]) { s.rowPlaced[r]++; s.colPlaced[c]++; s.regPlaced[g]++; }
+      else if (cand[i]) { s.rowCand[r]++; s.colCand[c]++; s.regCand[g]++; }
+    }
+  }
+  function nbBuf() { return []; }
+  function place(s, i, tmp) {
+    // returns false on contradiction; applies T2 propagation
+    const { n, cand, placed, region } = s;
+    if (placed[i]) return true;
+    if (!cand[i]) return false;
+    const r = (i / n) | 0, c = i % n, g = region[i];
+    placed[i] = 1; cand[i] = 0; s.placedCount++;
+    s.rowPlaced[r]++; s.colPlaced[c]++; s.regPlaced[g]++;
+    s.rowCand[r]--; s.colCand[c]--; s.regCand[g]--;
+    if (s.rowCand[r] < 0 || s.colCand[c] < 0 || s.regCand[g] < 0) return false;
+    // eliminate row, col, region, neighbors (T2)
+    for (let k = 0; k < n; k++) {
+      if (elimCell(s, r * n + k, tmp) === false) return false;
+      if (elimCell(s, k * n + c, tmp) === false) return false;
+    }
+    neighbors(r, c, n, tmp);
+    for (let k = 0; k < tmp.length; k++) if (elimCell(s, tmp[k], tmp2(s)) === false) return false;
+    return true;
+  }
+  function tmp2(s) { return s._tmp2 || (s._tmp2 = []); }
+  function elimCell(s, i, tmp) {
+    if (s.placed[i] || !s.cand[i]) return true;
+    const { n } = s, r = (i / n) | 0, c = i % n, g = s.region[i];
+    s.cand[i] = 0;
+    s.rowCand[r]--; s.colCand[c]--; s.regCand[g]--;
+    if (s.rowCand[r] < 0 || s.colCand[c] < 0 || s.regCand[g] < 0) return false;
+    return true;
+  }
+  function elimList(s, list, tmp) {
+    for (let k = 0; k < list.length; k++) if (elimCell(s, list[k], tmp) === false) return false;
+    return true;
+  }
+
+  // T1: a unit with exactly one candidate -> place it. Returns index or -1.
+  function findT1(s) {
+    const { n } = s;
+    for (let r = 0; r < n; r++) if (!s.rowPlaced[r] && s.rowCand[r] === 1) {
+      for (let c = 0; c < n; c++) { const i = r * n + c; if (s.cand[i]) return i; }
+    }
+    for (let c = 0; c < n; c++) if (!s.colPlaced[c] && s.colCand[c] === 1) {
+      for (let r = 0; r < n; r++) { const i = r * n + c; if (s.cand[i]) return i; }
+    }
+    for (let g = 0; g < n; g++) if (!s.regPlaced[g] && s.regCand[g] === 1) {
+      for (let i = 0; i < n * n; i++) if (s.region[i] === g && s.cand[i]) return i;
+    }
+    return -1;
+  }
+
+  // T3: region confined to one line -> remove rest of that line. Returns step or null.
+  function findT3(s, steps) {
+    const { n, region } = s;
+    for (let g = 0; g < n; g++) {
+      if (s.regPlaced[g] || s.regCand[g] === 0) continue;
+      let minR = 9, maxR = -1, minC = 9, maxC = -1;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        const i = r * n + c;
+        if (region[i] === g && s.cand[i]) {
+          if (r < minR) minR = r; if (r > maxR) maxR = r;
+          if (c < minC) minC = c; if (c > maxC) maxC = c;
+        }
+      }
+      if (minR === maxR) {
+        const r = minR, list = [];
+        for (let c = 0; c < n; c++) { const i = r * n + c; if (s.cand[i] && region[i] !== g && !s.placed[i]) list.push(i); }
+        if (list.length) steps.push({ tech: 3, kind: 'elim', cells: list, cause: regionCells(s, g, true), line: { type: 'row', idx: r }, regionG: g });
+      }
+      if (minC === maxC) {
+        const c = minC, list = [];
+        for (let r = 0; r < n; r++) { const i = r * n + c; if (s.cand[i] && region[i] !== g && !s.placed[i]) list.push(i); }
+        if (list.length) steps.push({ tech: 3, kind: 'elim', cells: list, cause: regionCells(s, g, true), line: { type: 'col', idx: c }, regionG: g });
+      }
+    }
+    return steps.length > 0;
+  }
+  function regionCells(s, g, candidatesOnly) {
+    const out = [];
+    for (let i = 0; i < s.n * s.n; i++)
+      if (s.region[i] === g && (!candidatesOnly || s.cand[i])) out.push(i);
+    return out;
+  }
+
+  // T4: line confined to one region -> remove rest of region. Returns step or null.
+  function findT4(s, steps) {
+    const { n, region } = s;
+    for (let r = 0; r < n; r++) {
+      if (s.rowPlaced[r] || s.rowCand[r] === 0) continue;
+      let g0 = -1, same = true;
+      for (let c = 0; c < n && same; c++) { const i = r * n + c; if (s.cand[i]) { const g = region[i]; if (g0 === -1) g0 = g; else if (g !== g0) same = false; } }
+      if (same && g0 >= 0) {
+        const list = [];
+        for (let i = 0; i < n * n; i++) if (s.cand[i] && region[i] === g0 && ((i / n) | 0) !== r) list.push(i);
+        if (list.length) steps.push({ tech: 4, kind: 'elim', cells: list, cause: lineCells(s, 'row', r, true), line: { type: 'row', idx: r }, regionG: g0 });
+      }
+    }
+    for (let c = 0; c < n; c++) {
+      if (s.colPlaced[c] || s.colCand[c] === 0) continue;
+      let g0 = -1, same = true;
+      for (let r = 0; r < n && same; r++) { const i = r * n + c; if (s.cand[i]) { const g = region[i]; if (g0 === -1) g0 = g; else if (g !== g0) same = false; } }
+      if (same && g0 >= 0) {
+        const list = [];
+        for (let i = 0; i < n * n; i++) if (s.cand[i] && region[i] === g0 && (i % n) !== c) list.push(i);
+        if (list.length) steps.push({ tech: 4, kind: 'elim', cells: list, cause: lineCells(s, 'col', c, true), line: { type: 'col', idx: c }, regionG: g0 });
+      }
+    }
+    return steps.length > 0;
+  }
+  function lineCells(s, type, idx, candidatesOnly) {
+    const out = [], { n } = s;
+    for (let k = 0; k < n; k++) {
+      const i = type === 'row' ? idx * n + k : k * n + idx;
+      if (!candidatesOnly || s.cand[i]) out.push(i);
+    }
+    return out;
+  }
+
+  // T5: Hall confinement, k=2..maxK. k regions within k lines (rows or cols),
+  // or k lines within k regions -> eliminate the rest.
+  function findT5(s, steps, maxK) {
+    maxK = maxK || 3;
+    const { n, region } = s;
+    // regions -> lines
+    for (let k = 2; k <= maxK; k++) {
+      const lineSets = new Map();
+      for (let g = 0; g < n; g++) {
+        if (s.regPlaced[g] || s.regCand[g] === 0) continue;
+        let rowMask = 0, colMask = 0;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+          const i = r * n + c;
+          if (region[i] === g && s.cand[i]) { rowMask |= 1 << r; colMask |= 1 << c; }
+        }
+        const pop = popcount(rowMask);
+        if (pop >= 1 && pop <= k) {
+          const key = 'R' + rowMask;
+          if (!lineSets.has(key)) lineSets.set(key, []);
+          lineSets.get(key).push({ g, rowMask, colMask });
+        }
+        const popC = popcount(colMask);
+        if (popC >= 1 && popC <= k) {
+          const key = 'C' + colMask;
+          if (!lineSets.has(key)) lineSets.set(key, []);
+          lineSets.get(key).push({ g, rowMask, colMask });
+        }
+      }
+      for (const [key, arr] of lineSets) {
+        if (arr.length !== k) continue;
+        const mask = +key.slice(1);
+        if (popcount(mask) !== k) continue;
+        const dir = key[0] === 'R' ? 'rows' : 'cols';
+        const list = [];
+        for (let r = 0; r < n; r++) {
+          if (dir === 'rows' && !(mask & (1 << r))) continue;
+          for (let c = 0; c < n; c++) {
+            if (dir === 'cols' && !(mask & (1 << c))) continue;
+            const i = r * n + c, g = region[i];
+            if (s.cand[i] && !s.placed[i] && !arr.some(a => a.g === g)) list.push(i);
+          }
+        }
+        if (list.length) steps.push({ tech: 5, kind: 'elim', cells: list, cause: unionCause(s, arr), lines: mask, k, dir });
+      }
+    }
+    // lines -> regions (dual). Rows and cols must be grouped separately:
+    // parallel lines have distinct kings; a row and a col can share one king
+    // at their intersection, so mixing types breaks the Hall argument.
+    for (let k = 2; k <= maxK; k++) {
+      const regSetsR = new Map(), regSetsC = new Map();
+      for (let r = 0; r < n; r++) {
+        if (s.rowPlaced[r] || s.rowCand[r] === 0) continue;
+        let gMask = 0;
+        for (let c = 0; c < n; c++) { const i = r * n + c; if (s.cand[i]) gMask |= 1 << region[i]; }
+        if (popcount(gMask) <= k) {
+          const key = 'G' + gMask;
+          if (!regSetsR.has(key)) regSetsR.set(key, []);
+          regSetsR.get(key).push({ line: 'row', idx: r });
+        }
+      }
+      for (let c = 0; c < n; c++) {
+        if (s.colPlaced[c] || s.colCand[c] === 0) continue;
+        let gMask = 0;
+        for (let r = 0; r < n; r++) { const i = r * n + c; if (s.cand[i]) gMask |= 1 << region[i]; }
+        if (popcount(gMask) <= k) {
+          const key = 'G' + gMask;
+          if (!regSetsC.has(key)) regSetsC.set(key, []);
+          regSetsC.get(key).push({ line: 'col', idx: c });
+        }
+      }
+      for (const [map, lineType] of [[regSetsR, 'row'], [regSetsC, 'col']]) {
+        for (const [key, arr] of map) {
+          const gMask = +key.slice(1);
+          if (popcount(gMask) !== k || arr.length !== k) continue;
+          const list = [];
+          for (let g = 0; g < n; g++) {
+            if (!(gMask & (1 << g))) continue;
+            for (let i = 0; i < n * n; i++) {
+              if (region[i] !== g || !s.cand[i] || s.placed[i]) continue;
+              const r = (i / n) | 0, c = i % n;
+              const inConf = arr.some(a => a.idx === (lineType === 'row' ? r : c));
+              if (!inConf) list.push(i);
+            }
+          }
+          if (list.length) steps.push({ tech: 5, kind: 'elim', cells: list, cause: arr.map(a => lineCells(s, lineType, a.idx, true)).flat(), lines: gMask, k, dir: 'regions' + lineType });
+        }
+      }
+    }
+    return steps.length > 0;
+  }
+  function popcount(x) { let c = 0; while (x) { x &= x - 1; c++; } return c; }
+  function unionCause(s, arr) {
+    // arr entries may be {g} or {lineCells:{line,idx}}; produce list of cell indices for highlighting
+    const out = [], seen = new Set();
+    for (const a of arr) {
+      if (a.g !== undefined && a.regionCells === undefined && typeof a.g === 'number' && a.g >= 0 && a.colMask === undefined && a.rowMask !== undefined) {
+        for (const i of regionCells(s, a.g, true)) if (!seen.has(i)) { seen.add(i); out.push(i); }
+      } else if (a.g !== undefined && a.g >= 0 && a.rowMask !== undefined && a.colMask !== undefined) {
+        for (const i of regionCells(s, a.g, true)) if (!seen.has(i)) { seen.add(i); out.push(i); }
+      } else if (a.lineCells) {
+        for (const i of lineCells(s, a.lineCells.line, a.lineCells.idx, true)) if (!seen.has(i)) { seen.add(i); out.push(i); }
+      }
+    }
+    return out;
+  }
+
+  // T6: one-step contradiction. Simulate placing at i; if any unit that is NOT
+  // satisfied by that placement ends up with zero candidates -> eliminate i.
+  function findT6(s, steps) {
+    const { n, cand, placed, region } = s;
+    const tmp = [];
+    const simCand = new Uint8Array(n * n);
+    const rc = new Int16Array(n), cc = new Int16Array(n), gc = new Int16Array(n);
+    for (let i = 0; i < n * n; i++) {
+      if (!cand[i] || placed[i]) continue;
+      const r = (i / n) | 0, c = i % n, g = region[i];
+      simCand.set(cand);
+      simCand[i] = 0;
+      rc.set(s.rowCand); cc.set(s.colCand); gc.set(s.regCand);
+      const doElim = (j) => {
+        if (!simCand[j] || placed[j]) return;
+        simCand[j] = 0;
+        const jr = (j / n) | 0, jc = j % n, jg = region[j];
+        rc[jr]--; cc[jc]--; gc[jg]--;
+      };
+      for (let k = 0; k < n; k++) { doElim(r * n + k); doElim(k * n + c); }
+      neighbors(r, c, n, tmp);
+      for (let k = 0; k < tmp.length; k++) doElim(tmp[k]);
+      let empty = null;
+      for (let u = 0; u < n && !empty; u++) {
+        if (u !== r && !s.rowPlaced[u] && rc[u] === 0) empty = { type: 'row', idx: u };
+        else if (u !== c && !s.colPlaced[u] && cc[u] === 0) empty = { type: 'col', idx: u };
+        else if (u !== g && !s.regPlaced[u] && gc[u] === 0) empty = { type: 'region', idx: u };
+      }
+      if (empty) {
+        const cause = empty.type === 'row' ? lineCells(s, 'row', empty.idx, true)
+          : empty.type === 'col' ? lineCells(s, 'col', empty.idx, true)
+          : regionCells(s, empty.idx, true);
+        steps.push({ tech: 6, kind: 'elim', cells: [i], cause, empty });
+      }
+    }
+    return steps.length > 0;
+  }
+
+  // An unsatisfied unit with zero candidates means the state is contradictory.
+  function emptyUnit(s) {
+    const { n } = s;
+    for (let u = 0; u < n; u++) {
+      if (!s.rowPlaced[u] && s.rowCand[u] === 0) return { type: 'row', idx: u };
+      if (!s.colPlaced[u] && s.colCand[u] === 0) return { type: 'col', idx: u };
+      if (!s.regPlaced[u] && s.regCand[u] === 0) return { type: 'region', idx: u };
+    }
+    return null;
+  }
+
+  // T7: bounded assumption chain. Assume king at i, propagate T1..T6; contradiction -> eliminate i.
+  function findT7(s, steps, maxNodes) {
+    const { n, cand, placed } = s;
+    let budget = maxNodes || 64;
+    for (let i = 0; i < n * n && budget > 0; i++) {
+      if (!cand[i] || placed[i]) continue;
+      budget--;
+      const copy = cloneState(s);
+      let depth = 0, contradiction = false;
+      if (!place(copy, i, []) || emptyUnit(copy)) contradiction = true;
+      else {
+        for (;;) {
+          if (emptyUnit(copy)) { contradiction = true; break; }
+          const t1 = findT1(copy);
+          if (t1 >= 0) {
+            if (!place(copy, t1, []) || emptyUnit(copy)) { contradiction = true; break; }
+            depth++;
+            continue;
+          }
+          const st = [];
+          if (findT3(copy, st)) { if (!applyElims(copy, st[0])) { contradiction = true; break; } continue; }
+          if (findT4(copy, st)) { if (!applyElims(copy, st[0])) { contradiction = true; break; } continue; }
+          if (findT5(copy, st, 3)) { if (!applyElims(copy, st[0])) { contradiction = true; break; } continue; }
+          if (findT6(copy, st)) { if (!applyElims(copy, st[0])) { contradiction = true; break; } continue; }
+          break;
+        }
+      }
+      if (contradiction) {
+        if (depth > s.maxDepth) s.maxDepth = depth;
+        steps.push({ tech: 7, kind: 'elim', cells: [i], cause: assumptionCause(s, i), depth });
+        if (steps.length >= 4) break;
+      }
+    }
+    return steps.length > 0;
+  }
+  function assumptionCause(s, i) {
+    const { n } = s, r = (i / n) | 0, c = i % n;
+    const out = [i];
+    for (let k = 0; k < n; k++) { out.push(r * n + k); out.push(k * n + c); }
+    return out;
+  }
+  function cloneState(s) {
+    return {
+      n: s.n, region: s.region,
+      cand: s.cand.slice(), placed: s.placed.slice(), placedCount: s.placedCount,
+      rowCand: s.rowCand.slice(), colCand: s.colCand.slice(), regCand: s.regCand.slice(),
+      rowPlaced: s.rowPlaced.slice(), colPlaced: s.colPlaced.slice(), regPlaced: s.regPlaced.slice(),
+      hardest: 0, counts: { T1: 0, T2: 0, T3: 0, T4: 0, T5: 0, T6: 0, T7: 0 }, maxDepth: 0
+    };
+  }
+  function applyElims(s, step) { return elimList(s, step.cells, []); }
+
+  // Main ladder loop. Returns {solved, hardest, counts, maxDepth, stuck}
+  function runLadder(n, region, opts) {
+    opts = opts || {};
+    const s = newSolverState(n, region);
+    const stopAt = opts.stopAt || 7;
+    let guard = n * n * 4 + 100;
+    while (s.placedCount < n && guard-- > 0) {
+      const i = findT1(s);
+      if (i >= 0) {
+        s.counts.T1++;
+        if (s.hardest < 1) s.hardest = 1;
+        if (!place(s, i, [])) return { solved: false, stuck: true, state: s };
+        continue;
+      }
+      let st = [];
+      if (stopAt >= 3 && findT3(s, st)) { s.counts.T3++; if (s.hardest < 3) s.hardest = 3; if (!applyElims(s, st[0])) return { solved: false, stuck: true, state: s }; continue; }
+      st = [];
+      if (stopAt >= 4 && findT4(s, st)) { s.counts.T4++; if (s.hardest < 4) s.hardest = 4; if (!applyElims(s, st[0])) return { solved: false, stuck: true, state: s }; continue; }
+      st = [];
+      if (stopAt >= 5 && findT5(s, st, opts.maxHallK || 3)) { s.counts.T5++; if (s.hardest < 5) s.hardest = 5; if (!applyElims(s, st[0])) return { solved: false, stuck: true, state: s }; continue; }
+      st = [];
+      if (stopAt >= 6 && findT6(s, st)) { s.counts.T6++; if (s.hardest < 6) s.hardest = 6; if (!applyElims(s, st[0])) return { solved: false, stuck: true, state: s }; continue; }
+      st = [];
+      if (stopAt >= 7 && findT7(s, st, opts.t7Budget || 64)) {
+        s.counts.T7++;
+        if (s.hardest < 7) s.hardest = 7;
+        if (!applyElims(s, st[0])) return { solved: false, stuck: true, state: s };
+        continue;
+      }
+      break;
+    }
+    return { solved: s.placedCount === n, stuck: s.placedCount < n, state: s };
+  }
+
+  // Difficulty band check
+  function gradeMatches(grade, diff) {
+    const h = grade.hardest, c = grade.counts;
+    switch (diff) {
+      case 'E': return h <= 3 && c.T3 <= 2;
+      case 'M': return h <= 4 && (c.T3 + c.T4) >= 1;
+      case 'H': return h <= 6 && (c.T5 + c.T6) >= 1;
+      case 'X': return c.T7 >= 2 || grade.maxDepth >= 3;
+      default: return false;
+    }
+  }
+
+  // ---------------- generator ----------------
+  function randomKingPlacement(n, rng) {
+    const cols = new Int8Array(n).fill(-1), used = new Uint8Array(n);
+    const order = new Int8Array(n);
+    function bt(r) {
+      if (r === n) return true;
+      for (let k = 0; k < n; k++) order[k] = k;
+      for (let k = n - 1; k > 0; k--) { const j = (rng() * (k + 1)) | 0; const t = order[k]; order[k] = order[j]; order[j] = t; }
+      for (let k = 0; k < n; k++) {
+        const c = order[k];
+        if (used[c]) continue;
+        if (r > 0 && Math.abs(cols[r - 1] - c) < 2) continue;
+        cols[r] = c; used[c] = 1;
+        if (bt(r + 1)) return true;
+        used[c] = 0; cols[r] = -1;
+      }
+      return false;
+    }
+    return bt(0) ? cols : null;
+  }
+
+  function growRegions(n, kings, rng, variance, lineBias) {
+    // targets around avg size n with variance
+    const total = n * n;
+    const targets = new Int16Array(n);
+    let sum = 0;
+    const minT = Math.max(3, Math.round(n * 0.55));
+    const maxT = Math.round(n * 1.7);
+    for (let g = 0; g < n; g++) {
+      let t = Math.round(n * (1 + variance * (2 * rng() - 1)));
+      if (t < minT) t = minT;
+      if (t > maxT) t = maxT;
+      targets[g] = t; sum += t;
+    }
+    // adjust to total
+    let g = 0;
+    while (sum !== total) {
+      if (sum < total) { if (targets[g] < maxT) { targets[g]++; sum++; } }
+      else if (targets[g] > minT) { targets[g]--; sum--; }
+      g = (g + 1) % n;
+    }
+    const region = new Int16Array(total).fill(-1);
+    const frontiers = [];
+    for (let g2 = 0; g2 < n; g2++) { const kc = g2 * n + kings[g2]; frontiers.push([kc]); region[kc] = g2; }
+    const counts = new Int16Array(n).fill(1);
+    const scratch = [];
+    let guard = total * 40;
+    for (;;) {
+      let wsum = 0;
+      const w = new Float64Array(n);
+      for (let g2 = 0; g2 < n; g2++) {
+        if (!frontiers[g2].length) { w[g2] = 0; continue; }
+        const need = targets[g2] - counts[g2];
+        w[g2] = need > 0 ? need : 1;
+        wsum += w[g2];
+      }
+      if (wsum === 0 || guard-- <= 0) break;
+      let x = rng() * wsum, pick = n - 1;
+      for (let g2 = 0; g2 < n; g2++) { x -= w[g2]; if (x <= 0) { pick = g2; break; } }
+      const f = frontiers[pick];
+      const idx = (rng() * f.length) | 0;
+      const cell = f[idx];
+      f[idx] = f[f.length - 1]; f.pop();
+      const r = (cell / n) | 0, c = cell % n;
+      neighbors(r, c, n, scratch);
+      const claimable = [];
+      for (let k = 0; k < scratch.length; k++) if (region[scratch[k]] === -1) claimable.push(scratch[k]);
+      if (!claimable.length) continue;
+      let j;
+      if (lineBias > 0 && rng() < lineBias) {
+        const qr = [], qc = [];
+        for (let k = 0; k < claimable.length; k++) {
+          const cell = claimable[k];
+          if (((cell / n) | 0) === r) qr.push(cell);
+          else if (cell % n === c) qc.push(cell);
+        }
+        const straight = qr.length ? qr : qc;
+        j = straight.length ? straight[(rng() * straight.length) | 0] : claimable[(rng() * claimable.length) | 0];
+      } else {
+        j = claimable[(rng() * claimable.length) | 0];
+      }
+      region[j] = pick; counts[pick]++;
+      frontiers[pick].push(j);
+    }
+    // absorb leftovers into adjacent regions (keeps connectivity)
+    let left = 0;
+    for (let i = 0; i < total; i++) if (region[i] === -1) left++;
+    if (left) {
+      let changed = true;
+      while (left > 0 && changed) {
+        changed = false;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+          const i = r * n + c;
+          if (region[i] !== -1) continue;
+          neighbors(r, c, n, scratch);
+          for (let k = 0; k < scratch.length; k++) {
+            if (region[scratch[k]] !== -1) { region[i] = region[scratch[k]]; counts[region[i]]++; left--; changed = true; break; }
+          }
+        }
+      }
+      if (left > 0) return null; // should not happen
+    }
+    // rescue starved regions by stealing cells from larger neighbors
+    // (seed/king cells are protected: each region must keep its king)
+    rescueSmallRegions(n, region, counts, Math.max(3, Math.round(n * 0.45)), rng, kings);
+    shrinkBigRegions(n, region, counts, Math.round(n * 1.9) + 1, rng, kings);
+    // connectivity check
+    for (let g2 = 0; g2 < n; g2++) {
+      if (!isConnected(n, region, g2)) return null;
+    }
+    return { region, counts, targets };
+  }
+  function shrinkBigRegions(n, region, counts, maxCap, rng, kings) {
+    const total = n * n;
+    const fixed = new Set(Array.from(kings, (c, r) => r * n + c));
+    for (let pass = 0; pass < 80; pass++) {
+      let big = -1;
+      for (let g = 0; g < n; g++) if (counts[g] > maxCap) { big = g; break; }
+      if (big === -1) return;
+      const options = [];
+      for (let i = 0; i < total; i++) {
+        if (region[i] !== big || fixed.has(i)) continue;
+        const r = (i / n) | 0, c = i % n;
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          const rr = r + dr, cc = c + dc;
+          if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+          const j = rr * n + cc;
+          const t = region[j];
+          if (t === -1 || t === big) continue;
+          region[i] = -2;
+          const ok = isConnectedMinusOne(n, region, big, i);
+          region[i] = big;
+          if (ok) options.push({ i, t });
+        }
+      }
+      if (!options.length) return;
+      const pick = options[(rng() * options.length) | 0];
+      region[pick.i] = pick.t;
+      counts[big]--; counts[pick.t]++;
+    }
+  }
+  function rescueSmallRegions(n, region, counts, minSize, rng, kings) {
+    const fixed = new Set(Array.from(kings, (c, r) => r * n + c));
+    const total = n * n;
+    for (let pass = 0; pass < 60; pass++) {
+      let small = -1;
+      for (let g = 0; g < n; g++) if (counts[g] < minSize) { small = g; break; }
+      if (small === -1) return;
+      // candidate transfers: cells adjacent to region 'small', owned by a donor
+      // larger than small+1, whose removal keeps the donor connected
+      const options = [];
+      for (let i = 0; i < total; i++) {
+        if (region[i] === small || fixed.has(i)) continue;
+        const r = (i / n) | 0, c = i % n;
+        let touchesSmall = false;
+        for (let dr = -1; dr <= 1 && !touchesSmall; dr++) for (let dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          const rr = r + dr, cc = c + dc;
+          if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+          if (region[rr * n + cc] === small) { touchesSmall = true; break; }
+        }
+        if (!touchesSmall) continue;
+        const d = region[i];
+        if (counts[d] <= minSize + 1 && counts[d] <= counts[small] + 1) continue;
+        // removal keeps donor connected?
+        region[i] = -2;
+        const ok = isConnectedMinusOne(n, region, d, i);
+        region[i] = d;
+        if (ok) options.push(i);
+      }
+      if (!options.length) return;
+      const pick = options[(rng() * options.length) | 0];
+      const donor = region[pick];
+      region[pick] = small;
+      counts[donor]--; counts[small]++;
+    }
+  }
+  function isConnectedMinusOne(n, region, g, removedIdx) {
+    const total = n * n;
+    let start = -1, count = 0;
+    for (let i = 0; i < total; i++) if (region[i] === g) { count++; if (start === -1) start = i; }
+    if (count === 0) return true;
+    const seen = new Uint8Array(total);
+    const stack = [start]; seen[start] = 1; let seenCount = 1;
+    while (stack.length) {
+      const i = stack.pop(), r = (i / n) | 0, c = i % n;
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const rr = r + dr, cc = c + dc;
+        if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+        const j = rr * n + cc;
+        if (!seen[j] && region[j] === g) { seen[j] = 1; seenCount++; stack.push(j); }
+      }
+    }
+    return seenCount === count;
+  }
+  function g2Index(kings, i) { return i; }
+  function isConnected(n, region, g) {
+    const total = n * n;
+    let start = -1, count = 0;
+    for (let i = 0; i < total; i++) if (region[i] === g) { count++; if (start === -1) start = i; }
+    if (count === 0) return false;
+    const seen = new Uint8Array(total);
+    const stack = [start]; seen[start] = 1; let seenCount = 1;
+    while (stack.length) {
+      const i = stack.pop(), r = (i / n) | 0, c = i % n;
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const rr = r + dr, cc = c + dc;
+        if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+        const j = rr * n + cc;
+        if (!seen[j] && region[j] === g) { seen[j] = 1; seenCount++; stack.push(j); }
+      }
+    }
+    return seenCount === count;
+  }
+
+  function shapeScore(n, region, counts) {
+    // returns {ok, maxRatio, snakes}
+    const total = n * n;
+    const perim = new Int16Array(n);
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      const g = region[r * n + c];
+      if (r === 0 || region[(r - 1) * n + c] !== g) perim[g]++;
+      if (r === n - 1 || region[(r + 1) * n + c] !== g) perim[g]++;
+      if (c === 0 || region[r * n + c - 1] !== g) perim[g]++;
+      if (c === n - 1 || region[r * n + c + 1] !== g) perim[g]++;
+    }
+    let maxRatio = 0, snakes = 0;
+    const avg = total / n;
+    const ratioLimit = n <= 6 ? 2.35 : n <= 8 ? 2.6 : n <= 10 ? 2.9 : 3.05;
+    for (let g = 0; g < n; g++) {
+      const a = counts[g];
+      if (a < Math.max(2, Math.floor(avg * 0.4))) return { ok: false, maxRatio: 99, snakes: 99 };
+      if (a > avg * 2 + 2) return { ok: false, maxRatio: 99, snakes: 99 };
+      const ratio = perim[g] / (4 * Math.sqrt(a));
+      if (ratio > maxRatio) maxRatio = ratio;
+      if (ratio > 2.2) snakes++;
+    }
+    const ok = maxRatio <= ratioLimit && snakes <= Math.max(2, Math.ceil(n / 2));
+    return { ok, maxRatio, snakes };
+  }
+
+  function isTrivialSolution(cols) {
+    const n = cols.length;
+    let diag = true, adiag = true;
+    for (let r = 0; r < n; r++) {
+      if (cols[r] !== r) diag = false;
+      if (cols[r] !== n - 1 - r) adiag = false;
+    }
+    return diag || adiag;
+  }
+
+  // Generate one puzzle for a seed string. Deterministic.
+  // opts: { onProgress?, budgetBoost? }
+  function createSession(seedStr, opts) {
+    opts = opts || {};
+    const p = parseSeed(seedStr);
+    if (!p) return null;
+    const { n, diff } = p;
+    let budgets = { E: 600, M: 600, H: 500, X: 400 };
+    if (diff === 'M' && n >= 8) budgets = { M: 1400 };
+    if (diff === 'X' && n >= 11) budgets = { X: 300 };
+    const budget = budgets[diff] * (opts.budgetBoost || 1);
+    const stopAt = diff === 'E' ? 3 : diff === 'M' ? 4 : diff === 'H' ? 6 : 7;
+    const t7Budget = 64;
+    let variance = diff === 'E' ? 0.3 : diff === 'M' ? 0.36 : 0.42;
+    const lineBias = diff === 'E' ? 0.82 : diff === 'M' ? 0.55 : diff === 'H' ? 0.18 : 0;
+    return {
+      seedStr, n, diff, budget, stopAt, lineBias, variance,
+      ladderOpts: { stopAt, maxHallK: 4, t7Budget },
+      rng: makeRng('kings-v1:' + seedStr),
+      attempts: 0,
+      rejected: { shape: 0, multi: 0, grade: 0 }
+    };
+  }
+
+  // Runs up to maxAttempts more attempts. Returns {done, puzzle?}.
+  function runSession(sess, maxAttempts) {
+    const { n, diff, rng } = sess;
+    let ran = 0;
+    while (sess.attempts < sess.budget && ran < maxAttempts) {
+      sess.attempts++; ran++;
+      if (sess.attempts % 150 === 0) sess.variance = Math.min(0.55, sess.variance + 0.05);
+      const kings = randomKingPlacement(n, rng);
+      if (!kings) continue;
+      if (isTrivialSolution(Array.from(kings))) continue;
+      const growth = growRegions(n, kings, rng, sess.variance, sess.lineBias);
+      if (!growth) continue;
+      let kingOk = true;
+      for (let g = 0; g < n; g++) if (growth.region[g * n + kings[g]] !== g) { kingOk = false; break; }
+      if (!kingOk) continue;
+      const shape = shapeScore(n, growth.region, growth.counts);
+      if (!shape.ok) { sess.rejected.shape++; continue; }
+      // carve in chunks with cheap uniqueness probes between them, so most
+      // attempts stop as soon as the board is unique instead of running the
+      // expensive tail of the repair loop
+      let edits = 0, unique = false;
+      const cap = 6 * n;
+      while (edits < cap) {
+        const car = carveToUnique(n, kings, growth.region, growth.counts, rng, 6);
+        edits += car.edits;
+        if (car.ok) { unique = true; break; }
+        if (car.edits === 0) break;
+        if (countSolutions(n, growth.region, 2) === 1) { unique = true; break; }
+      }
+      if (!unique) { sess.rejected.multi++; continue; }
+      const shape2 = shapeScore(n, growth.region, growth.counts);
+      if (!shape2.ok) { sess.rejected.shape++; continue; }
+      const ladder = runLadder(n, growth.region, sess.ladderOpts);
+      if (!ladder.solved) { sess.rejected.multi++; continue; }
+      // belt and braces: an exact counter double-checks the ladder's uniqueness implication
+      const cnt = countSolutions(n, growth.region, 2);
+      if (cnt !== 1) { sess.rejected.multi++; continue; }
+      const grade = { hardest: ladder.state.hardest, counts: ladder.state.counts, maxDepth: ladder.state.maxDepth };
+      if (!gradeMatches(grade, diff)) { sess.rejected.grade++; continue; }
+      return { done: true, puzzle: {
+        seed: sess.seedStr, n, diff,
+        region: Array.from(growth.region),
+        solution: Array.from(kings),
+        grade,
+        attempts: sess.attempts, rejected: Object.assign({}, sess.rejected)
+      } };
+    }
+    if (sess.attempts >= sess.budget) {
+      return { done: true, puzzle: { error: 'no-puzzle', seed: sess.seedStr, n, diff, attempts: sess.attempts, rejected: Object.assign({}, sess.rejected) } };
+    }
+    return { done: false };
+  }
+
+  function generate(seedStr, opts) {
+    const sess = createSession(seedStr, opts);
+    if (!sess) return { error: 'bad-seed' };
+    for (;;) {
+      const r = runSession(sess, 100000);
+      if (r.done) return r.puzzle;
+    }
+  }
+
+  // ---------------- hint engine ----------------
+  // playerKings: iterable of cell indices placed by the player.
+  // ruledOut: optional iterable of cell indices the player has marked as empty.
+  // Returns a hint object or null when the board is already solved.
+  function findHint(n, region, playerKings, ruledOut) {
+    const kings = Array.from(playerKings);
+    // 1) direct rule conflicts first
+    const conflict = findConflict(n, kings);
+    if (conflict) return { type: 'conflict', tech: 0, techName: 'Rule conflict', text: conflict.reason, cause: conflict.cells, effect: conflict.cells, cells: conflict.cells };
+    const ruled = ruledOut ? new Set(ruledOut) : null;
+    const buildState = (exclude) => {
+      const s = newSolverState(n, region);
+      for (const i of kings) {
+        if (i === exclude) continue;
+        if (ruled && ruled.has(i)) continue;
+        if (!place(s, i, [])) return { failed: i };
+      }
+      if (ruled) for (const i of ruled) { if (!elimCell(s, i, [])) return { failed: i }; }
+      return { s };
+    };
+    let built = buildState(-1);
+    if (built.failed !== undefined) {
+      return { type: 'conflict', tech: 0, techName: 'Rule conflict', text: 'One of your kings breaks a rule.', cause: [built.failed], effect: [built.failed], cells: [built.failed] };
+    }
+    // 2) is the position contradictory (a king is off-solution)? Isolate it.
+    const s = built.s;
+    const probe = silentSolve(s, n);
+    if (probe.contradiction) {
+      let wrong = -1;
+      for (const k of kings) {
+        const alt = buildState(k);
+        if (alt.failed !== undefined) continue;
+        const p2 = silentSolve(alt.s, n);
+        if (!p2.contradiction) { wrong = k; break; }
+      }
+      if (wrong >= 0) {
+        return { type: 'conflict', tech: 0, techName: 'Wrong king', text: 'This king cannot be part of the solution.', cause: [wrong], effect: [wrong], cells: [wrong] };
+      }
+      return { type: 'conflict', tech: 0, techName: 'Contradiction', text: 'Your kings together rule out every solution. Remove one and recheck.', cause: kings, effect: kings, cells: kings };
+    }
+    // the probe may have fully solved the board internally; the player is only
+    // done when their own kings fill the board
+    if (kings.length >= n) return null;
+    // 3) simplest applicable deduction from the player's current position
+    const first = firstDeduction(buildState(-1).s, n, region);
+    return first;
+  }
+
+  // Full silent ladder (T1 placements + all eliminations) to test consistency.
+  function silentSolve(s, n) {
+    let guard = n * n * 4 + 100;
+    while (s.placedCount < n && guard-- > 0) {
+      if (emptyUnit(s)) return { solved: false, contradiction: true };
+      const i = findT1(s);
+      if (i >= 0) {
+        if (!place(s, i, [])) return { solved: false, contradiction: true };
+        continue;
+      }
+      const st = [];
+      if (findT3(s, st)) { if (!applyElims(s, st[0])) return { solved: false, contradiction: true }; continue; }
+      if (findT4(s, st)) { if (!applyElims(s, st[0])) return { solved: false, contradiction: true }; continue; }
+      if (findT5(s, st, 3)) { if (!applyElims(s, st[0])) return { solved: false, contradiction: true }; continue; }
+      if (findT6(s, st)) { if (!applyElims(s, st[0])) return { solved: false, contradiction: true }; continue; }
+      const st7 = [];
+      if (findT7(s, st7, 80)) { if (!applyElims(s, st7[0])) return { solved: false, contradiction: true }; continue; }
+      return { solved: false, contradiction: false };
+    }
+    return { solved: s.placedCount === n, contradiction: false };
+  }
+
+  // Returns the simplest applicable deduction at this state as a hint (or null).
+  function firstDeduction(s, n, region) {
+    if (s.placedCount === n) return null;
+    let guard = n * n * 4 + 100;
+    while (guard-- > 0) {
+      if (emptyUnit(s)) return null;
+      const i = findT1(s);
+      if (i >= 0) {
+        return { type: 'place', cell: i, tech: 1, techName: TECH_NAMES[1], cause: causeForT1(s, i), effect: [i], cells: [i], text: hintText(1, {}, n, region) };
+      }
+      const st3 = []; if (findT3(s, st3)) return hintFromStep(n, region, st3[0]);
+      const st4 = []; if (findT4(s, st4)) return hintFromStep(n, region, st4[0]);
+      const st5 = []; if (findT5(s, st5, 3)) return hintFromStep(n, region, st5[0]);
+      const st6 = []; if (findT6(s, st6)) return hintFromStep(n, region, st6[0]);
+      const st7 = []; if (findT7(s, st7, 80)) return hintFromStep(n, region, st7[0]);
+      return null;
+    }
+    return null;
+  }
+  function causeForT1(s, i) {
+    const { n, region } = s, r = (i / n) | 0, c = i % n, g = region[i];
+    if (!s.rowPlaced[r] && s.rowCand[r] === 1) return lineCells(s, 'row', r, true);
+    if (!s.colPlaced[c] && s.colCand[c] === 1) return lineCells(s, 'col', c, true);
+    return regionCells(s, g, true);
+  }
+  function hintFromStep(n, region, step) {
+    return {
+      type: step.kind === 'elim' ? 'elim' : 'place',
+      cells: step.cells, tech: step.tech,
+      techName: TECH_NAMES[step.tech] || 'Deduction',
+      cause: step.cause || [], effect: step.cells,
+      text: hintText(step.tech, step, n, region),
+      depth: step.depth || 0
+    };
+  }
+  function hintText(tech, step, n, region) {
+    if (tech === 1) return 'This row, column, or region has only one cell left that can hold its king.';
+    if (tech === 3) return 'This region can only fit in one row or column, so no other region can use the rest of that line.';
+    if (tech === 4) return 'This row or column can only be served by one region, so the rest of that region is ruled out.';
+    if (tech === 5) return 'Some regions together can only fit in the same few lines, so those lines are reserved for them.';
+    if (tech === 6) return 'Placing a king here would leave a row, column, or region with nowhere to go.';
+    if (tech === 7) return 'Assuming a king here leads to a contradiction after following all forced moves.';
+    return 'Deduction';
+  }
+  const TECH_NAMES = { 0: 'Rule conflict', 1: 'Forced single', 3: 'Region confined to a line', 4: 'Line confined to a region', 5: 'Group confinement', 6: 'Adjacency contradiction', 7: 'Forcing chain' };
+  function findConflict(n, kings) {
+    const kn = Array.from(kings);
+    for (let a = 0; a < kn.length; a++) {
+      for (let b = a + 1; b < kn.length; b++) {
+        const r1 = (kn[a] / n) | 0, c1 = kn[a] % n, r2 = (kn[b] / n) | 0, c2 = kn[b] % n;
+        if (r1 === r2 || c1 === c2 || (Math.abs(r1 - r2) <= 1 && Math.abs(c1 - c2) <= 1)) {
+          return { cells: [kn[a], kn[b]], reason: r1 === r2 ? 'Two kings in one row.' : c1 === c2 ? 'Two kings in one column.' : 'Two kings are touching.' };
+        }
+      }
+    }
+    return null;
+  }
+
+  // ---------------- feasibility table placeholder (filled from offline tests) ----
+  // Measured offline over 50 seeds per size and difficulty (tools/verify.mjs).
+  // A combination is offered only when it succeeded in >= 50% of seeds.
+  const FEASIBILITY = {
+    5: { E: true, M: true, H: true, X: true },
+    6: { E: true, M: true, H: true, X: true },
+    7: { E: true, M: true, H: true, X: true },
+    8: { E: { ok: false, reason: 'Easy layouts stop being unique at this size.' }, M: true, H: true, X: true },
+    9: { E: { ok: false, reason: 'Easy layouts stop being unique at this size.' }, M: true, H: true, X: true },
+    10: { E: { ok: false, reason: 'Easy layouts stop being unique at this size.' }, M: { ok: false, reason: 'Medium layouts stop being reliably unique this large.' }, H: true, X: true },
+    11: { E: { ok: false, reason: 'Easy layouts stop being unique at this size.' }, M: { ok: false, reason: 'Medium layouts stop being reliably unique this large.' }, H: true, X: true },
+    12: { E: { ok: false, reason: 'Easy layouts stop being unique at this size.' }, M: { ok: false, reason: 'Medium layouts stop being reliably unique this large.' }, H: { ok: false, reason: 'Not reliably generable at 12\u00d712 \u2014 try 11\u00d711 or Hell.' }, X: true }
+  };
+
+  return {
+    makeRng, parseSeed, makeSeed, DIFFS, DIFF_NAMES,
+    createSession, runSession,
+    countSolutions, runLadder, gradeMatches,
+    _debug: { newSolverState, place, elimCell, elimList, findT3, findT4, findT5, findT6, findT7, regionCells, lineCells, cloneState },
+    generate, findHint, findConflict, newSolverState, place, findT1,
+    shapeScore, growRegions, randomKingPlacement, isConnected,
+    carveToUnique, findSolutions,
+    FEASIBILITY
+  };
+});
+</script>
+
+<!-- ============ HOME ============ -->
+<section class="screen" id="screen-home">
+  <button class="iconbtn theme-corner" id="home-theme" aria-label="Toggle light or dark theme"></button>
+  <svg class="logo-crown" viewBox="0 0 24 24" aria-hidden="true"><use href="#crown-path"/></svg>
+  <h1 class="game-title">KINGS</h1>
+  <p class="tagline">One king per row, column &amp; region. Kings never touch.</p>
+  <div class="home-actions">
+    <button class="btn primary" id="btn-play">Play</button>
+    <button class="btn hidden" id="btn-continue">Continue</button>
+    <button class="btn" id="btn-stats">Stats</button>
+    <button class="btn" id="btn-settings">Settings</button>
+  </div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section class="screen" id="screen-setup">
+  <div class="setup-wrap">
+    <div class="setup-head">
+      <button class="iconbtn" id="setup-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h2>New puzzle</h2>
+      <button class="iconbtn" id="setup-theme" aria-label="Toggle theme"></button>
+    </div>
+    <div>
+      <p class="field-label">Board size</p>
+      <div class="size-row" id="size-row" role="radiogroup" aria-label="Board size"></div>
+    </div>
+    <div>
+      <p class="field-label">Difficulty</p>
+      <div class="diff-row" id="diff-row" role="radiogroup" aria-label="Difficulty"></div>
+      <p class="dim-reason" id="dim-reason"></p>
+    </div>
+    <div>
+      <p class="field-label">Seed (optional)</p>
+      <div class="seed-row">
+        <input id="seed-input" inputmode="numeric" placeholder="e.g. 8-H-48213" autocomplete="off" spellcheck="false" aria-label="Puzzle seed">
+        <button class="btn" id="btn-random-seed" style="min-width:110px">Random</button>
+      </div>
+    </div>
+    <button class="btn primary" id="setup-start">Start</button>
+  </div>
+</section>
+
+<!-- ============ LOADING ============ -->
+<section class="screen" id="screen-loading">
+  <svg class="load-crown" viewBox="0 0 24 24" aria-hidden="true"><use href="#crown-path"/></svg>
+  <p class="load-text" id="load-text">Weaving regions…</p>
+  <button class="btn ghost" id="load-cancel">Cancel</button>
+</section>
+
+<!-- ============ GAME ============ -->
+<section class="screen" id="screen-game">
+  <div class="topbar">
+    <button class="iconbtn" id="game-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="title" id="game-title">Kings</div>
+    <button class="iconbtn" id="game-theme" aria-label="Toggle theme"></button>
+    <div class="timer" id="game-timer" role="timer" aria-label="Elapsed time">0:00</div>
+  </div>
+  <div class="board-wrap"><div id="board" role="grid" aria-label="Puzzle board"></div></div>
+  <div class="hintbar" id="hintbar" aria-live="polite">
+    <p class="htext" id="hint-text"></p>
+    <p class="htech" id="hint-tech"></p>
+    <div class="hbtns">
+      <button class="btn primary" id="hint-apply">Apply</button>
+      <button class="btn" id="hint-dismiss">Dismiss</button>
+    </div>
+  </div>
+  <div class="botbar">
+    <button class="iconbtn" id="btn-undo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+    <button class="iconbtn" id="btn-hint" aria-label="Hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.4h6c0-1 .3-1.8 1-2.4A6.5 6.5 0 0 0 12 3z"/></svg>Hint</button>
+    <button class="iconbtn" id="btn-reset" aria-label="Reset board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset</button>
+  </div>
+</section>
+
+<!-- ============ WIN ============ -->
+<section class="screen" id="screen-win">
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <svg class="win-crown" viewBox="0 0 24 24" aria-hidden="true"><use href="#crown-path"/></svg>
+  <h2>Solved!</h2>
+  <p class="win-sub" id="win-sub"></p>
+  <dl class="win-facts" id="win-facts"></dl>
+  <div class="win-actions">
+    <button class="btn primary" id="win-replay">Replay</button>
+    <button class="btn" id="win-new">New puzzle</button>
+    <button class="btn ghost" id="win-home">Home</button>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="screen" id="screen-stats">
+  <div class="panel">
+    <div class="panel-head">
+      <button class="iconbtn" id="stats-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h2>Stats</h2>
+    </div>
+    <div class="scrolly" id="stats-body"></div>
+    <button class="btn ghost" id="stats-clear" style="flex:0 0 auto">Clear stats</button>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="screen" id="screen-settings">
+  <div class="panel">
+    <div class="panel-head">
+      <button class="iconbtn" id="settings-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h2>Settings</h2>
+    </div>
+    <div class="scrolly">
+      <div class="set-group">
+        <div class="set-row"><span class="lab">Theme</span>
+          <div class="seg" id="theme-seg">
+            <button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="system">System</button>
+          </div>
+        </div>
+        <div class="set-row"><span class="lab">Error highlighting<span class="sub">Tint kings that break a rule</span></span><button class="toggle" id="set-errors" role="switch" aria-label="Error highlighting"></button></div>
+        <div class="set-row"><span class="lab">Auto dots<span class="sub">Mark cells a king makes illegal</span></span><button class="toggle" id="set-autodots" role="switch" aria-label="Auto dots"></button></div>
+        <div class="set-row"><span class="lab">Colorblind patterns<span class="sub">Subtle texture per region</span></span><button class="toggle" id="set-cb" role="switch" aria-label="Colorblind patterns"></button></div>
+        <div class="set-row"><span class="lab">Haptics<span class="sub">Short vibration on actions</span></span><button class="toggle" id="set-haptics" role="switch" aria-label="Haptics"></button></div>
+        <div class="set-row"><span class="lab">Sound<span class="sub">Soft clicks via Web Audio</span></span><button class="toggle" id="set-sound" role="switch" aria-label="Sound"></button></div>
+        <div class="set-row"><span class="lab">Reduce motion<span class="sub">Minimize animations</span></span><button class="toggle" id="set-rm" role="switch" aria-label="Reduce motion"></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU SHEET ============ -->
+<div class="modal-veil" id="menu-veil">
+  <div class="modal" role="dialog" aria-label="Menu">
+    <h3>Paused</h3>
+    <div class="menu-list">
+      <button class="btn primary" id="menu-resume">Resume</button>
+      <button class="btn" id="menu-stats">Stats</button>
+      <button class="btn" id="menu-settings">Settings</button>
+      <button class="btn" id="menu-quit">Quit to home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONFIRM ============ -->
+<div class="modal-veil" id="confirm-veil">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+    <h3 id="confirm-title"></h3>
+    <p id="confirm-msg"></p>
+    <div class="mbtns">
+      <button class="btn" id="confirm-cancel">Cancel</button>
+      <button class="btn primary" id="confirm-ok">OK</button>
+    </div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="crown-path" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 4.6l2.9 4.7 3.9-3.2 1 9.4c.05.5-.33.9-.83.9H5.03c-.5 0-.88-.4-.83-.9l1-9.4 3.9 3.2L12 4.6zM4.6 17.6h14.8c.44 0 .8.36.8.8v.8c0 .44-.36.8-.8.8H4.6c-.44 0-.8-.36-.8-.8v-.8c0-.44.36-.8.8-.8z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>/* Kings app: screens, board interactions, persistence, PWA glue. */
+(function () {
+  'use strict';
+  const Engine = (function () { const src = document.getElementById('engine-src').textContent; return new Function(src + ';return KingsEngine;')(); })();
+
+  const $ = (id) => document.getElementById(id);
+  const FEASIBILITY = Engine.FEASIBILITY;
+  const DIFF_META = {
+    E: { label: 'Easy', letter: 'E' },
+    M: { label: 'Medium', letter: 'M' },
+    H: { label: 'Hard', letter: 'H' },
+    X: { label: 'Hell', letter: 'X' }
+  };
+  const REGION_NAMES = ['rose', 'teal', 'sand', 'sage', 'sky', 'lavender', 'butter', 'orchid', 'pistachio', 'periwinkle', 'apricot', 'mist'];
+
+  // ---------- storage with graceful fallback ----------
+  const memory = {};
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return memory[k] || null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { memory[k] = v; } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { delete memory[k]; } }
+  };
+  function loadJSON(k, fallback) {
+    const raw = store.get(k);
+    if (!raw) return fallback;
+    try { return JSON.parse(raw); } catch (e) { return fallback; }
+  }
+  function saveJSON(k, v) { try { store.set(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+
+  // ---------- settings ----------
+  const settings = Object.assign({
+    theme: 'dark', errors: true, autoDots: true, haptics: false, sound: false, colorblind: false, reduceMotion: false
+  }, loadJSON('kings.settings.v1', {}));
+  function saveSettings() { saveJSON('kings.settings.v1', settings); }
+
+  const stats = Object.assign({ best: {}, solved: 0, byDiff: { E: 0, M: 0, H: 0, X: 0 } }, loadJSON('kings.stats.v1', {}));
+  function saveStats() { saveJSON('kings.stats.v1', stats); }
+
+  // ---------- theme ----------
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function applyTheme() {
+    const t = settings.theme === 'system' ? (mq && mq.matches ? 'dark' : 'light') : settings.theme;
+    document.documentElement.setAttribute('data-theme', t);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#141B23' : '#F5EFE6');
+    document.body.classList.toggle('rm', settings.reduceMotion);
+    document.body.classList.toggle('cb', settings.colorblind);
+    renderThemeButtons();
+  }
+  if (mq && mq.addEventListener) mq.addEventListener('change', () => { if (settings.theme === 'system') applyTheme(); });
+
+  // ---------- sound ----------
+  let audioCtx = null;
+  function blip(freq, dur, type) {
+    if (!settings.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch (e) { /* ignore */ }
+  }
+  function buzz(ms) { if (settings.haptics && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) { /* ignore */ } } }
+
+  // ---------- screens ----------
+  let currentScreen = 'home';
+  function show(name) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    $('screen-' + name).classList.add('active');
+    currentScreen = name;
+    if (name !== 'game') pauseTimer();
+    if (name === 'home') refreshContinue();
+  }
+
+  // ---------- setup state ----------
+  const setup = { n: 8, diff: 'M', seedNum: null };
+
+  function feasibilityEntry(n, diff) {
+    if (!FEASIBILITY || !FEASIBILITY[n]) return { ok: true };
+    const e = FEASIBILITY[n][diff];
+    if (e === undefined) return { ok: true };
+    return typeof e === 'boolean' ? { ok: e, reason: e ? '' : 'Not available at this size.' } : e;
+  }
+
+  function renderSetup() {
+    const sizeRow = $('size-row');
+    sizeRow.innerHTML = '';
+    for (let n = 5; n <= 12; n++) {
+      const b = document.createElement('button');
+      b.className = 'chip' + (setup.n === n ? ' sel' : '');
+      b.textContent = n;
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', setup.n === n ? 'true' : 'false');
+      b.addEventListener('click', () => { setup.n = n; renderSetup(); });
+      sizeRow.appendChild(b);
+    }
+    const diffRow = $('diff-row');
+    diffRow.innerHTML = '';
+    let anyDim = false, dimText = '';
+    for (const d of ['E', 'M', 'H', 'X']) {
+      const f = feasibilityEntry(setup.n, d);
+      const b = document.createElement('button');
+      b.className = 'diff-btn' + (setup.diff === d ? ' sel' : '') + (f.ok ? '' : ' dim');
+      b.textContent = DIFF_META[d].label;
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', setup.diff === d ? 'true' : 'false');
+      b.addEventListener('click', () => { if (!f.ok) return; setup.diff = d; renderSetup(); });
+      if (!f.ok) { anyDim = true; if (setup.diff === d) dimText = f.reason || ''; }
+      diffRow.appendChild(b);
+    }
+    if (!feasibilityEntry(setup.n, setup.diff).ok) {
+      const alt = ['E', 'M', 'H', 'X'].filter(d => feasibilityEntry(setup.n, d).ok).pop();
+      if (alt) { setup.diff = alt; return renderSetup(); }
+    }
+    $('dim-reason').textContent = dimText || (anyDim ? 'Dimmed difficulties are not honestly achievable at this size.' : '');
+    $('setup-start').textContent = 'Start ' + setup.n + '×' + setup.n + ' · ' + DIFF_META[setup.diff].label;
+  }
+
+  function randomSeedNum() { return 1000 + Math.floor(Math.random() * 90000); }
+
+  // ---------- game state ----------
+  let game = null;
+
+  function fmtTime(ms) {
+    const s = Math.floor(ms / 1000);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function newGame(puzzle) {
+    game = {
+      seed: puzzle.seed, n: puzzle.n, diff: puzzle.diff,
+      region: Int16Array.from(puzzle.region), solution: puzzle.solution,
+      kings: new Map(),            // cellIndex -> kingId
+      dots: new Map(),             // cellIndex -> {manual:bool, src:Set}
+      undo: [], nextKingId: 1,
+      elapsed: 0, started: false, done: false,
+      timerSince: 0
+    };
+    buildBoard();
+    updateErrors();
+    updateUndoBtn();
+    $('game-title').textContent = 'Kings ' + puzzle.n + '·' + DIFF_META[puzzle.diff].label;
+    $('game-timer').textContent = '0:00';
+    hideHint();
+    show('game');
+  }
+
+  // ---------- board DOM ----------
+  const boardEl = $('board');
+  const cellEls = [];
+  function buildBoard() {
+    const n = game.n;
+    boardEl.innerHTML = '';
+    cellEls.length = 0;
+    const thin = '1px', thick = Math.max(2, Math.round(Math.min(boardSide() / n, 64) * 0.055)) + 'px';
+    boardEl.style.gridTemplateColumns = 'repeat(' + n + ',1fr)';
+    boardEl.style.gridTemplateRows = 'repeat(' + n + ',1fr)';
+    for (let r = 0; r < n; r++) {
+      const rowEl = document.createElement('div');
+      rowEl.setAttribute('role', 'row');
+      rowEl.style.display = 'contents';
+      boardEl.appendChild(rowEl);
+      for (let c = 0; c < n; c++) {
+        const i = r * n + c, g = game.region[i];
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.dataset.g = g;
+        cell.setAttribute('role', 'gridcell');
+        cell.style.background = 'var(--r' + (g + 1) + ')';
+        // region borders: thick line where neighbor cell is a different region
+        cell.style.borderTop = (r === 0 || game.region[i - n] !== g) ? thick : thin;
+        cell.style.borderLeft = (c === 0 || game.region[i - 1] !== g) ? thick : thin;
+        cell.style.borderRight = (c === n - 1 || game.region[i + 1] !== g) ? thick : thin;
+        cell.style.borderBottom = (r === n - 1 || game.region[i + n] !== g) ? thick : thin;
+        cell.style.borderColor = 'var(--line)';
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        cell.appendChild(dot);
+        const king = document.createElement('div');
+        king.className = 'king';
+        king.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#crown-path"/></svg>';
+        cell.appendChild(king);
+        cell.addEventListener('pointerup', onCellTap);
+        rowEl.appendChild(cell);
+        cellEls.push(cell);
+      }
+    }
+    sizeBoard();
+    updateAria();
+  }
+  function boardSide() {
+    const wrap = boardEl.parentElement;
+    const s = Math.min(wrap.clientWidth, wrap.clientHeight) - 8;
+    return Math.max(220, s);
+  }
+  function sizeBoard() {
+    if (!game) return;
+    const s = boardSide();
+    boardEl.style.width = s + 'px';
+    boardEl.style.height = s + 'px';
+  }
+  window.addEventListener('resize', () => { sizeBoard(); });
+
+  function updateAria() {
+    if (!game) return;
+    const n = game.n;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      const i = r * n + c, cell = cellEls[i];
+      const state = game.kings.has(i) ? 'king' : game.dots.has(i) ? 'marked' : 'empty';
+      cell.setAttribute('aria-label', 'Row ' + (r + 1) + ', column ' + (c + 1) + ', ' + REGION_NAMES[game.region[i]] + ' region, ' + state);
+    }
+  }
+
+  // ---------- interactions ----------
+  const TAP_WINDOW = 270;
+  let lastTap = { cell: -1, time: 0 };
+  let pendingTap = null; // {cell, timer}
+
+  function flushPending() {
+    if (!pendingTap) return;
+    clearTimeout(pendingTap.timer);
+    const p = pendingTap;
+    pendingTap = null;
+    commitSingle(p.cell);
+  }
+
+  function onCellTap(ev) {
+    if (!game || game.done) return;
+    const cell = ev.currentTarget;
+    const i = cellEls.indexOf(cell);
+    if (i < 0) return;
+    ev.preventDefault();
+    const now = performance.now();
+    if (lastTap.cell === i && now - lastTap.time < TAP_WINDOW) {
+      // cancel the pending single-tap so the dot never flashes
+      if (pendingTap && pendingTap.cell === i) { clearTimeout(pendingTap.timer); pendingTap = null; }
+      lastTap = { cell: -1, time: 0 };
+      doubleTap(i);
+    } else {
+      flushPending();
+      lastTap = { cell: i, time: now };
+      const action = game.kings.has(i) ? null : (game.dots.has(i) ? 'clear' : 'dot');
+      if (action) {
+        pendingTap = { cell: i, timer: setTimeout(() => { pendingTap = null; commitSingle(i); }, TAP_WINDOW) };
+      }
+    }
+  }
+
+  function commitSingle(i) {
+    if (!game || game.done) return;
+    startTimerIfNeeded();
+    if (game.dots.has(i)) {
+      game.dots.delete(i);
+      pushUndo({ type: 'dot-clear', cell: i });
+      renderCell(i);
+      blip(520, 0.05); buzz(4);
+    } else {
+      game.dots.set(i, { manual: true, src: new Set() });
+      pushUndo({ type: 'dot', cell: i });
+      renderCell(i);
+      blip(660, 0.05); buzz(4);
+    }
+    updateAria();
+    saveGame();
+  }
+
+  function doubleTap(i) {
+    if (!game || game.done) return;
+    startTimerIfNeeded();
+    if (game.kings.has(i)) removeKing(i);
+    else placeKing(i);
+  }
+
+  function pushUndo(action) { game.undo.push(action); updateUndoBtn(); }
+
+  function placeKing(i) {
+    if (game.kings.has(i)) return;
+    const kid = game.nextKingId++;
+    const prevDot = game.dots.get(i) || null;
+    const removedDots = prevDot ? [{ cell: i, manual: prevDot.manual, src: Array.from(prevDot.src) }] : [];
+    game.dots.delete(i);
+    const added = [];
+    if (settings.autoDots) {
+      for (const j of autoDotCells(i)) {
+        if (game.kings.has(j)) continue;
+        let d = game.dots.get(j);
+        if (!d) { d = { manual: false, src: new Set() }; game.dots.set(j, d); added.push(j); }
+        d.src.add(kid);
+      }
+    }
+    game.kings.set(i, kid);
+    // src sets reference the king id; store mapping via cell in undo
+    pushUndo({ type: 'king', cell: i, kid, removedDots, added });
+    renderCell(i);
+    for (const j of added) renderCell(j);
+    blip(880, 0.09, 'triangle'); buzz(10);
+    updateErrors();
+    updateAria();
+    saveGame();
+    checkWin();
+  }
+
+  function removeKing(i) {
+    const kid = game.kings.get(i);
+    if (kid === undefined) return;
+    const restoredDots = [];
+    game.kings.delete(i);
+    // remove auto dots sourced only by this king
+    for (const [j, d] of Array.from(game.dots)) {
+      if (!d.manual && d.src.has(kid)) {
+        d.src.delete(kid);
+        if (d.src.size === 0) { game.dots.delete(j); restoredDots.push(j); }
+      }
+    }
+    pushUndo({ type: 'unking', cell: i, kid, restoredDots });
+    renderCell(i);
+    for (const j of restoredDots) renderCell(j);
+    blip(340, 0.08, 'triangle'); buzz(8);
+    updateErrors();
+    updateAria();
+    saveGame();
+  }
+
+  function autoDotCells(i) {
+    const n = game.n, r = (i / n) | 0, c = i % n, g = game.region[i], out = new Set();
+    for (let k = 0; k < n; k++) { out.add(r * n + k); out.add(k * n + c); }
+    for (let j = 0; j < n * n; j++) if (game.region[j] === g) out.add(j);
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      const rr = r + dr, cc = c + dc;
+      if (rr >= 0 && rr < n && cc >= 0 && cc < n) out.add(rr * n + cc);
+    }
+    out.delete(i);
+    return out;
+  }
+
+  function undo() {
+    if (!game || !game.undo.length || game.done) return;
+    const a = game.undo.pop();
+    if (a.type === 'dot') game.dots.delete(a.cell);
+    else if (a.type === 'dot-clear') game.dots.set(a.cell, { manual: true, src: new Set() });
+    else if (a.type === 'king') {
+      game.kings.delete(a.cell);
+      // remove dots this king sourced
+      for (const [j, d] of Array.from(game.dots)) {
+        if (!d.manual && d.src.has(a.kid)) { d.src.delete(a.kid); if (d.src.size === 0) game.dots.delete(j); }
+      }
+      for (const rd of a.removedDots) {
+        game.dots.set(rd.cell, { manual: rd.manual, src: new Set(rd.src) });
+      }
+    } else if (a.type === 'unking') {
+      game.kings.set(a.cell, a.kid);
+      for (const j of a.restoredDots) {
+        const d = game.dots.get(j);
+        if (d) { d.src.add(a.kid); } else { game.dots.set(j, { manual: false, src: new Set([a.kid]) }); }
+      }
+    }
+    renderAll();
+    updateUndoBtn();
+    updateAria();
+    updateErrors();
+    saveGame();
+    blip(400, 0.06); buzz(6);
+  }
+
+  function renderAll() {
+    if (!game) return;
+    for (let i = 0; i < game.n * game.n; i++) renderCell(i);
+  }
+
+  function renderCell(i) {
+    const cell = cellEls[i];
+    if (!cell) return;
+    cell.querySelector('.dot').classList.toggle('on', game.dots.has(i) && !game.kings.has(i));
+    cell.querySelector('.king').classList.toggle('on', game.kings.has(i));
+  }
+
+  function updateUndoBtn() { $('btn-undo').toggleAttribute('disabled', !game || !game.undo.length || game.done); }
+
+  // ---------- errors ----------
+  function conflicts() {
+    const n = game.n, out = [];
+    const kings = Array.from(game.kings.keys());
+    const seen = new Set();
+    for (let a = 0; a < kings.length; a++) {
+      for (let b = a + 1; b < kings.length; b++) {
+        const i = kings[a], j = kings[b];
+        const r1 = (i / n) | 0, c1 = i % n, r2 = (j / n) | 0, c2 = j % n;
+        let type = null;
+        if (r1 === r2) type = 'row' + r1;
+        else if (c1 === c2) type = 'col' + c1;
+        else if (game.region[i] === game.region[j]) type = 'reg' + game.region[i];
+        else if (Math.abs(r1 - r2) <= 1 && Math.abs(c1 - c2) <= 1) type = 'adj';
+        if (type && !seen.has(type + ':' + i + ':' + j)) {
+          seen.add(type + ':' + i + ':' + j);
+          out.push({ type, cells: [i, j] });
+        }
+      }
+    }
+    return out;
+  }
+
+  function updateErrors() {
+    for (const cell of cellEls) cell.classList.remove('err');
+    if (!game || !settings.errors) return;
+    const cfs = conflicts();
+    for (const cf of cfs) {
+      for (const i of cf.cells) cellEls[i].classList.add('err');
+      if (cf.type.startsWith('row')) {
+        const r = +cf.type.slice(3);
+        for (let c = 0; c < game.n; c++) cellEls[r * game.n + c].classList.add('err');
+      } else if (cf.type.startsWith('col')) {
+        const c = +cf.type.slice(3);
+        for (let r = 0; r < game.n; r++) cellEls[r * game.n + c].classList.add('err');
+      } else if (cf.type.startsWith('reg')) {
+        const g = +cf.type.slice(3);
+        for (let i = 0; i < game.n * game.n; i++) if (game.region[i] === g) cellEls[i].classList.add('err');
+      }
+    }
+    if (cfs.length) buzz(20);
+  }
+
+  // ---------- win ----------
+  function checkWin() {
+    if (game.kings.size !== game.n) return;
+    if (conflicts().length) return;
+    game.done = true;
+    stopTimer();
+    buzz([30, 40, 30]);
+    blip(660, 0.12); setTimeout(() => blip(880, 0.14), 110); setTimeout(() => blip(1100, 0.2), 230);
+    // stats
+    const key = game.n + '-' + game.diff;
+    const isNewBest = !(key in stats.best) || game.elapsed < stats.best[key];
+    if (isNewBest) stats.best[key] = game.elapsed;
+    stats.solved++;
+    stats.byDiff[game.diff] = (stats.byDiff[game.diff] || 0) + 1;
+    saveStats();
+    clearSavedGame();
+    showWin(isNewBest);
+  }
+
+  function showWin(isNewBest) {
+    $('win-sub').textContent = DIFF_META[game.diff].label + ' · ' + game.n + '×' + game.n;
+    const facts = $('win-facts');
+    facts.innerHTML = '';
+    const add = (t, v) => {
+      const dt = document.createElement('dt'); dt.textContent = t;
+      const dd = document.createElement('dd'); dd.innerHTML = v;
+      facts.appendChild(dt); facts.appendChild(dd);
+    };
+    add('Time', fmtTime(game.elapsed));
+    add('Best', (isNewBest ? '<span class="best-badge">★ new best</span>' : fmtTime(stats.best[game.n + '-' + game.diff])));
+    add('Seed', game.seed);
+    spawnConfetti();
+    show('win');
+  }
+
+  function spawnConfetti() {
+    if (settings.reduceMotion) return;
+    const box = $('confetti');
+    box.innerHTML = '';
+    const colors = ['#E2B0AF', '#9ECED2', '#D8C0A8', '#A8C0A8', '#B8B0D8', '#EAD9A6'];
+    for (let k = 0; k < 26; k++) {
+      const p = document.createElement('i');
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = colors[k % colors.length];
+      p.style.setProperty('--dur', (0.9 + Math.random() * 0.9) + 's');
+      p.style.setProperty('--delay', (Math.random() * 0.4) + 's');
+      p.style.animationDelay = p.style.getPropertyValue('--delay');
+      box.appendChild(p);
+    }
+    setTimeout(() => { box.innerHTML = ''; }, 2200);
+  }
+
+  // ---------- timer ----------
+  let timerInt = null;
+  function startTimerIfNeeded() {
+    if (!game || game.done || game.started) return;
+    game.started = true;
+    game.timerSince = Date.now();
+    if (!timerInt) timerInt = setInterval(tickTimer, 500);
+  }
+  function tickTimer() {
+    if (!game || !game.started || game.done) return;
+    if (currentScreen === 'game' && !modalOpen()) {
+      game.elapsed += Date.now() - game.timerSince;
+      game.timerSince = Date.now();
+      $('game-timer').textContent = fmtTime(game.elapsed);
+      saveGame();
+    }
+  }
+  function pauseTimer() {
+    if (game && game.started && !game.done && game.timerSince) {
+      game.elapsed += Date.now() - game.timerSince;
+      game.timerSince = 0;
+    }
+    if (timerInt) { clearInterval(timerInt); timerInt = null; }
+    saveGame();
+  }
+  function stopTimer() {
+    if (game && game.started && game.timerSince) {
+      game.elapsed += Date.now() - game.timerSince;
+      game.timerSince = 0;
+    }
+    if (timerInt) { clearInterval(timerInt); timerInt = null; }
+  }
+  function resumeTimer() {
+    if (!game || game.done || !game.started) return;
+    game.timerSince = Date.now();
+    if (!timerInt) timerInt = setInterval(tickTimer, 500);
+  }
+  function modalOpen() {
+    return $('menu-veil').classList.contains('show') || $('confirm-veil').classList.contains('show');
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseTimer();
+    else if (currentScreen === 'game') resumeTimer();
+  });
+  window.addEventListener('beforeunload', () => { pauseTimer(); saveGame(); });
+
+  // ---------- persistence ----------
+  function saveGame() {
+    if (!game || game.done) return;
+    const dots = {};
+    for (const [i, d] of game.dots) dots[i] = { m: d.manual ? 1 : 0, s: Array.from(d.src) };
+    saveJSON('kings.game.v1', {
+      seed: game.seed, n: game.n, diff: game.diff,
+      kings: Array.from(game.kings.entries()),
+      dots, undo: game.undo, nextKingId: game.nextKingId,
+      elapsed: game.elapsed, started: game.started
+    });
+  }
+  function clearSavedGame() { store.del('kings.game.v1'); }
+  function hasSavedGame() { return !!loadJSON('kings.game.v1', null); }
+  function refreshContinue() { $('btn-continue').classList.toggle('hidden', !hasSavedGame()); }
+
+  function restoreGame() {
+    const s = loadJSON('kings.game.v1', null);
+    if (!s) return false;
+    game = {
+      seed: s.seed, n: s.n, diff: s.diff,
+      region: null, solution: null,
+      kings: new Map(s.kings), dots: new Map(), undo: s.undo || [],
+      nextKingId: s.nextKingId || (s.kings.length + 1),
+      elapsed: s.elapsed || 0, started: s.started, done: false, timerSince: 0
+    };
+    for (const k in s.dots) game.dots.set(+k, { manual: !!s.dots[k].m, src: new Set(s.dots[k].s) });
+    // region comes from deterministic regeneration of the seed
+    const p = Engine.generate(s.seed);
+    if (p.error) { game = null; clearSavedGame(); return false; }
+    game.region = Int16Array.from(p.region);
+    game.solution = p.solution;
+    buildBoard();
+    renderAll();
+    updateErrors();
+    updateUndoBtn();
+    $('game-title').textContent = 'Kings ' + s.n + '·' + DIFF_META[s.diff].label;
+    $('game-timer').textContent = fmtTime(game.elapsed);
+    hideHint();
+    show('game');
+    return true;
+  }
+
+  // ---------- hints ----------
+  let activeHint = null;
+  function requestHint() {
+    if (!game || game.done) return;
+    flushPending();
+    const kings = Array.from(game.kings.keys());
+    const h = Engine.findHint(game.n, game.region, kings, fullStateForHint());
+    if (!h) {
+      showHintPanel({ type: 'none', text: 'No deduction found — check your kings against the rules.', tech: '' });
+      return;
+    }
+    activeHint = h;
+    showHintPanel(h);
+    markHintCells(h);
+    buzz(8);
+  }
+
+  function fullStateForHint() {
+    // cells ruled out by player dots (a dot means "no king here")
+    const out = new Set();
+    for (const i of game.dots.keys()) out.add(i);
+    return out;
+  }
+
+  function showHintPanel(h) {
+    $('hint-text').textContent = h.text;
+    $('hint-tech').textContent = h.techName || '';
+    $('hint-apply').toggleAttribute('disabled', h.type !== 'elim' && h.type !== 'place');
+    $('hintbar').classList.add('show');
+    $('btn-hint').classList.add('on');
+  }
+  function hideHint() {
+    activeHint = null;
+    $('hintbar').classList.remove('show');
+    $('btn-hint').classList.remove('on');
+    for (const cell of cellEls) cell.classList.remove('hint-cause', 'hint-effect');
+  }
+  function markHintCells(h) {
+    for (const cell of cellEls) cell.classList.remove('hint-cause', 'hint-effect');
+    for (const i of h.cause || []) cellEls[i] && cellEls[i].classList.add('hint-cause');
+    for (const i of h.effect || []) cellEls[i] && cellEls[i].classList.add('hint-effect');
+  }
+
+  function applyHint() {
+    if (!activeHint || !game || game.done) return;
+    const h = activeHint;
+    if (h.type === 'elim') {
+      const added = [];
+      for (const i of h.cells) {
+        if (!game.kings.has(i) && !game.dots.has(i)) { game.dots.set(i, { manual: true, src: new Set() }); added.push(i); }
+      }
+      pushUndo({ type: 'dot-multi', cells: added });
+      for (const i of added) renderCell(i);
+    } else if (h.type === 'place') {
+      placeKing(h.cell);
+    }
+    hideHint();
+    updateAria();
+    saveGame();
+  }
+
+  // ---------- generation flow ----------
+  let genSession = null, genTimer = null;
+  let worker = null, workerBusy = false;
+  let pendingRequest = null;
+
+  function getWorker() {
+    if (worker) return worker;
+    try {
+      const src = document.getElementById('engine-src').textContent +
+        ';self.onmessage=function(e){var r=KingsEngine.generate(e.data.seed);postMessage({id:e.data.id,res:r});};';
+      worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      worker.onmessage = (e) => {
+        workerBusy = false;
+        if (pendingRequest && e.data.id === pendingRequest.id) {
+          const res = e.data.res;
+          const cb = pendingRequest.callback;
+          pendingRequest = null;
+          cb(res);
+        }
+      };
+      worker.onerror = () => { worker = null; workerBusy = false; };
+      return worker;
+    } catch (e) { return null; }
+  }
+
+  function generatePuzzle(seed, callback) {
+    $('load-text').textContent = 'Weaving regions…';
+    show('loading');
+    const w = getWorker();
+    const id = Math.random().toString(36).slice(2);
+    if (w) {
+      pendingRequest = { id, seed, callback };
+      workerBusy = true;
+      w.postMessage({ id, seed });
+    } else {
+      // chunked main-thread fallback
+      genSession = Engine.createSession(seed);
+      const step = () => {
+        if (!genSession) return;
+        const r = Engine.runSession(genSession, 30);
+        if (r.done) { genSession = null; callback(r.puzzle); }
+        else genTimer = setTimeout(step, 0);
+      };
+      step();
+    }
+  }
+
+  function cancelGeneration() {
+    if (pendingRequest) { pendingRequest = null; workerBusy = false; }
+    if (genSession) { genSession = null; clearTimeout(genTimer); }
+    show('setup');
+  }
+
+  function startFromSetup(customSeed) {
+    let seed = customSeed || null;
+    let rollsLeft = 3;
+    const attempt = () => {
+      const s = seed || (setup.n + '-' + setup.diff + '-' + randomSeedNum());
+      generatePuzzle(s, (res) => {
+        if (res && !res.error) { newGame(res); return; }
+        if (!seed && rollsLeft-- > 0) { attempt(); return; }
+        show('setup');
+        $('dim-reason').textContent = 'Could not generate that puzzle — try another seed.';
+      });
+    };
+    attempt();
+  }
+
+  // ---------- stats screen ----------
+  function renderStats() {
+    const body = $('stats-body');
+    body.innerHTML = '';
+    const solvedCard = document.createElement('div');
+    solvedCard.className = 'stat-card';
+    solvedCard.innerHTML = '<h3>Total</h3>' +
+      '<div class="stat-line"><span>Puzzles solved</span><b>' + stats.solved + '</b></div>' +
+      ['E', 'M', 'H', 'X'].map(d => '<div class="stat-line"><span>' + DIFF_META[d].label + '</span><b>' + (stats.byDiff[d] || 0) + '</b></div>').join('');
+    body.appendChild(solvedCard);
+    const best = stats.best || {};
+    const keys = Object.keys(best).sort((a, b) => {
+      const [na, da] = a.split('-'), [nb, db] = b.split('-');
+      return (+na - +nb) || da.localeCompare(db);
+    });
+    if (keys.length) {
+      const card = document.createElement('div');
+      card.className = 'stat-card';
+      card.innerHTML = '<h3>Best times</h3>' + keys.map(k => {
+        const [n, d] = k.split('-');
+        return '<div class="stat-line"><span>' + n + '×' + n + ' ' + DIFF_META[d].label + '</span><b>' + fmtTime(best[k]) + '</b></div>';
+      }).join('');
+      body.appendChild(card);
+    } else {
+      const card = document.createElement('div');
+      card.className = 'stat-card';
+      card.textContent = 'Solve a puzzle to set your first best time.';
+      body.appendChild(card);
+    }
+  }
+
+  // ---------- wiring ----------
+  function renderThemeButtons() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
+    const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.2A8.3 8.3 0 0 1 9.8 3.6a8.3 8.3 0 1 0 10.6 10.6z"/></svg>';
+    const html = isDark ? sun : moon;
+    for (const id of ['home-theme', 'setup-theme', 'game-theme']) {
+      const el = $(id);
+      if (el) el.innerHTML = html;
+    }
+  }
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    settings.theme = cur === 'dark' ? 'light' : 'dark';
+    saveSettings();
+    applyTheme();
+  }
+
+  function bindToggle(id, key, after) {
+    const el = $(id);
+    el.classList.toggle('on', !!settings[key]);
+    el.setAttribute('aria-checked', settings[key] ? 'true' : 'false');
+    el.addEventListener('click', () => {
+      settings[key] = !settings[key];
+      el.classList.toggle('on', settings[key]);
+      el.setAttribute('aria-checked', settings[key] ? 'true' : 'false');
+      saveSettings();
+      if (after) after();
+    });
+  }
+
+  function bind() {
+    $('home-theme').addEventListener('click', toggleTheme);
+    $('setup-theme').addEventListener('click', toggleTheme);
+    $('game-theme').addEventListener('click', toggleTheme);
+    $('btn-play').addEventListener('click', () => { show('setup'); renderSetup(); });
+    $('btn-continue').addEventListener('click', () => { if (!restoreGame()) refreshContinue(); });
+    $('btn-stats').addEventListener('click', () => { renderStats(); show('stats'); });
+    $('btn-settings').addEventListener('click', () => show('settings'));
+    $('setup-back').addEventListener('click', () => show('home'));
+    $('stats-back').addEventListener('click', () => show('home'));
+    $('settings-back').addEventListener('click', () => {
+      if (game && !game.done && hasSavedGame()) { show('game'); resumeTimer(); }
+      else show('home');
+    });
+    $('stats-clear').addEventListener('click', () => confirmDialog('Clear stats?', 'Best times and solve counts will be erased.', () => {
+      stats.best = {}; stats.solved = 0; stats.byDiff = { E: 0, M: 0, H: 0, X: 0 };
+      saveStats(); renderStats();
+    }));
+    $('btn-random-seed').addEventListener('click', () => { $('seed-input').value = ''; $('seed-input').placeholder = 'random: ' + setup.n + '-' + setup.diff + '-' + randomSeedNum(); });
+    $('setup-start').addEventListener('click', () => {
+      const raw = $('seed-input').value.trim();
+      if (raw) {
+        const p = Engine.parseSeed(raw);
+        if (!p) { $('dim-reason').textContent = 'Seed format is SIZE-DIFFICULTY-NUMBER, e.g. 8-H-48213.'; return; }
+        setup.n = p.n; setup.diff = p.diff;
+        startFromSetup(raw.toUpperCase());
+      } else startFromSetup(null);
+    });
+    $('load-cancel').addEventListener('click', cancelGeneration);
+
+    $('game-menu').addEventListener('click', () => { pauseTimer(); $('menu-veil').classList.add('show'); });
+    $('menu-resume').addEventListener('click', () => { $('menu-veil').classList.remove('show'); resumeTimer(); });
+    $('menu-stats').addEventListener('click', () => { $('menu-veil').classList.remove('show'); renderStats(); show('stats'); });
+    $('menu-settings').addEventListener('click', () => { $('menu-veil').classList.remove('show'); show('settings'); });
+    $('menu-quit').addEventListener('click', () => {
+      confirmDialog('Quit this puzzle?', 'Progress is saved. You can continue later.', () => {
+        $('menu-veil').classList.remove('show');
+        saveGame();
+        show('home');
+      }, () => { /* stay */ });
+    });
+
+    $('btn-undo').addEventListener('click', undo);
+    $('btn-hint').addEventListener('click', requestHint);
+    $('hint-apply').addEventListener('click', applyHint);
+    $('hint-dismiss').addEventListener('click', hideHint);
+    $('btn-reset').addEventListener('click', () => {
+      confirmDialog('Reset the board?', 'All kings and dots will be cleared and the timer restarts.', () => {
+        game.kings.clear(); game.dots.clear(); game.undo = [];
+        game.elapsed = 0; game.started = false; game.done = false; game.nextKingId = 1;
+        stopTimerSoft();
+        $('game-timer').textContent = '0:00';
+        renderAll(); updateUndoBtn(); updateErrors(); updateAria(); hideHint(); saveGame();
+      });
+    });
+
+    $('win-replay').addEventListener('click', () => startFromSetup(game.seed));
+    $('win-new').addEventListener('click', () => { show('setup'); renderSetup(); });
+    $('win-home').addEventListener('click', () => show('home'));
+
+    bindToggle('set-errors', 'errors', updateErrors);
+    bindToggle('set-autodots', 'autoDots');
+    bindToggle('set-cb', 'colorblind');
+    bindToggle('set-haptics', 'haptics');
+    bindToggle('set-sound', 'sound');
+    bindToggle('set-rm', 'reduceMotion');
+    const seg = $('theme-seg');
+    function renderSeg() {
+      seg.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.v === settings.theme));
+    }
+    seg.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      settings.theme = b.dataset.v;
+      saveSettings(); applyTheme(); renderSeg();
+    });
+    renderSeg();
+
+    // prevent double-tap zoom / gestures on the board
+    document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturestart', (e) => e.preventDefault());
+  }
+
+  let confirmCb = null, confirmCancelCb = null;
+  function confirmDialog(title, msg, onOk, onCancel) {
+    pauseTimer();
+    $('confirm-title').textContent = title;
+    $('confirm-msg').textContent = msg;
+    confirmCb = onOk; confirmCancelCb = onCancel;
+    $('confirm-veil').classList.add('show');
+  }
+  function stopTimerSoft() { if (timerInt) { clearInterval(timerInt); timerInt = null; } }
+
+  // ---------- boot ----------
+  bind();
+  applyTheme();
+  renderThemeButtons();
+  refreshContinue();
+  show('home');
+
+  // register service worker only on https or localhost
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => { /* offline play unavailable */ });
+    });
+  }
+})();
+</script>
+</body>
+</html>
