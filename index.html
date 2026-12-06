@@ -1,0 +1,231 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name=theme-color content="#f5f1ed"><meta name=apple-mobile-web-app-capable content=yes><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=Kings>
+<link rel=manifest href=manifest.webmanifest>
+<link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23a8bde0'/%3E%3Cpath d='M136 368h240l18-150-75 60-63-105-63 105-75-60z' fill='%2326262b' stroke='%2326262b' stroke-width='28' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Kings</title><style>
+:root{--bg:#f5f1ed;--fg:#2b2b30;--ink:#2d2d33;--th:rgba(0,0,0,.14);--sh:0 8px 28px rgba(0,0,0,.08);--rip:rgba(0,0,0,.10);--bt:#e8e2db;--ac:#34384a;--ao:#fff;--dt:#33343a;--kc:#26262b;--bs:min(94vw,calc(100dvh - 410px),640px);color-scheme:light}
+[data-t=d]{--bg:#161b22;--fg:#e9e6e1;--ink:#0b0e12;--th:rgba(0,0,0,.28);--sh:0 8px 28px rgba(0,0,0,.45);--rip:rgba(255,255,255,.12);--bt:#2d343e;--ac:#e9e6e1;--ao:#161b22;--dt:rgba(255,255,255,.55);--kc:#f4f0ea;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none}
+#app{position:fixed;inset:0;height:100dvh}
+.s{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+.s.on{display:flex;animation:fi .34s cubic-bezier(.2,.8,.3,1)}@keyframes fi{from{opacity:0;transform:translateY(16px) scale(.97)}}
+h1,h2,.tm{font-family:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600}
+h1{font-size:56px;margin:0;letter-spacing:.5px}h2{margin:0 0 4px;font-size:26px}p{margin:0;opacity:.75;font-size:14px}
+.lg{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;width:84px;height:84px;animation:fl 3.4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.b{position:relative;overflow:hidden;min-height:48px;min-width:48px;padding:0 22px;border:0;border-radius:18px;background:var(--bt);color:var(--fg);font:600 16px Roboto,"Segoe UI","Helvetica Neue",Arial,sans-serif;cursor:pointer;transition:transform .12s,background .2s,box-shadow .2s;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.b::before{content:"";position:absolute;inset:0;background:var(--rip);transform:scale(0);border-radius:inherit;transition:transform .35s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:1}
+.b:active{transform:scale(.95);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.b:active::before{transform:scale(1)}
+.b.p,.sg .b.on{background:var(--ac);color:var(--ao)}.dim{opacity:.38}
+.b:focus-visible,.c:focus-visible{outline:3px solid #5b8def;outline-offset:2px}
+.w{width:min(320px,86vw);display:flex;flex-direction:column;gap:14px}
+.w>button{animation:hm .4s both}@keyframes hm{from{opacity:0;transform:translateY(10px)}}
+.w>button:nth-child(2){animation-delay:.08s}.w>button:nth-child(3){animation-delay:.16s}.w>button:nth-child(4){animation-delay:.24s}
+.sg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:min(340px,90vw)}.sg .b{padding:0;width:56px}.sg.d .b{width:auto;padding:0 14px}
+.nt{min-height:20px;font-size:13px;opacity:.7;text-align:center}
+input{height:48px;border-radius:16px;border:2px solid var(--bt);background:transparent;color:inherit;font:600 16px Roboto,"Segoe UI","Helvetica Neue",Arial,sans-serif;padding:0 14px;width:100%;min-width:0;-webkit-user-select:text;user-select:text}
+.row{display:flex;gap:8px}.row .b{flex:1;min-height:44px}.row input{flex:1;width:auto}#rn{flex:0 0 auto}
+.tb{display:flex;align-items:center;justify-content:space-between;width:var(--bs)}.tm{font-size:28px;font-variant-numeric:tabular-nums}
+#game.on{display:grid;grid-template-areas:"t""b""h""u";grid-template-rows:auto auto auto auto;justify-content:center;align-content:center;row-gap:12px}
+.bd{--bw:max(2px,calc(var(--cs)*.032));display:grid;width:var(--bs);height:var(--bs);border:var(--bw) solid var(--ink);border-radius:calc(var(--cs)*.22);overflow:hidden;box-shadow:var(--sh)}
+.c{position:relative;border:0 solid var(--th);border-top-width:max(1px,calc(var(--cs)*.012));border-left-width:max(1px,calc(var(--cs)*.012));cursor:pointer}
+.y0{border-top-width:0}.x0{border-left-width:0}.bt{border-top:var(--bw) solid var(--ink)}.bl{border-left:var(--bw) solid var(--ink)}
+.c i{position:absolute;inset:0;margin:auto;width:17%;aspect-ratio:1;border-radius:50%;background:var(--dt);transform:scale(0);opacity:0;transition:transform .26s cubic-bezier(.3,1.9,.5,1),opacity .15s}.c.dot i{transform:scale(1);opacity:1}
+.c svg{position:absolute;inset:0;margin:auto;width:54%;height:54%;color:var(--kc);fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transform:scale(.4);opacity:0;transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .15s}.c.king svg{transform:scale(1);opacity:1}
+.c.err{box-shadow:inset 0 0 0 99px rgb(214 64 64/.4)}
+.hc::after,.he::after{content:"";position:absolute;inset:3px;border:3px solid;border-radius:8px;animation:pl .9s ease-in-out infinite alternate;pointer-events:none}.hc::after{color:#3b73e6}.he::after{color:#f08a1c}@keyframes pl{to{opacity:.3}}
+.win .c.king svg{animation:bn .7s both;animation-delay:var(--w,0s)}@keyframes bn{40%{transform:scale(1.35) rotate(-8deg)}70%{transform:scale(.95) rotate(4deg)}}
+.hp{width:var(--bs);min-height:150px;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;font-size:14px;line-height:1.35;grid-area:h}.hp small{opacity:.6;font-size:12px}
+.bb{display:flex;gap:10px;width:var(--bs);grid-area:u}.bb .b{flex:1;padding:0}
+#ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,12,16,.5);z-index:9}#ov.on{display:flex;animation:fo .2s}@keyframes fo{from{opacity:0}}
+.cd{width:min(340px,88vw);background:var(--bg);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:10px;text-align:center;animation:pop .2s;box-shadow:var(--sh)}@keyframes pop{from{transform:scale(.94);opacity:0}}
+.tg{display:flex;justify-content:space-between;align-items:center}
+.in .c{animation:ci .5s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:var(--d,0s)}@keyframes ci{from{opacity:0;transform:scale(.6) rotate(-5deg)}}
+.c.king::before{content:"";position:absolute;inset:22%;border-radius:50%;border:3px solid var(--kc);opacity:0;animation:rp .55s ease-out}@keyframes rp{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.8);opacity:0}}
+.c.err svg{animation:sk .4s}@keyframes sk{25%{transform:translateX(-3px) rotate(-7deg)}75%{transform:translateX(3px) rotate(7deg)}}
+.rs{animation:rsw .5s}@keyframes rsw{50%{opacity:.25;transform:scale(.96)}}
+.hm{animation:up .3s}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.sw{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin:0 3px 0 1px;vertical-align:-1px;box-shadow:0 0 0 1px var(--th)}
+.cf{position:fixed;top:-24px;left:var(--x);width:var(--s);height:calc(var(--s)*1.5);background:var(--c);border-radius:2px;z-index:10;pointer-events:none;animation:fall var(--t) cubic-bezier(.3,.1,.6,1) forwards}@keyframes fall{to{transform:translateY(108vh) rotate(var(--r))}}
+.ts{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ac);color:var(--ao);padding:10px 16px;border-radius:14px;z-index:20;font-size:14px;animation:tu .3s}@keyframes tu{from{opacity:0;transform:translate(-50%,12px)}}
+@media(orientation:landscape)and(max-height:560px){:root{--bs:min(calc(100dvh - 32px),calc(100vw - 270px))}#game.on{grid-template-areas:"b t""b h""b u";grid-template-columns:var(--bs) 230px;grid-template-rows:auto 1fr auto;column-gap:16px}.tb,.hp,.bb{width:100%}h1{font-size:40px}.lg{width:48px;height:48px}}
+.tut{width:min(340px,92vw);max-height:88dvh;overflow-y:auto;background:var(--bg);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:center;animation:pop .2s;box-shadow:var(--sh)}
+.tut h2{margin:0 0 6px;font-size:22px}
+.tut p{font-size:14px;line-height:1.5;opacity:.9;text-align:left}
+.tut .step{display:none}.tut .step.on{display:block;animation:fi .3s}
+.tut-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;justify-content:center;margin:10px auto;width:min(210px,88vw)}
+.tut-cell{aspect-ratio:1;background:var(--bt);border-radius:10px;position:relative;cursor:pointer}
+.tut-cell.king::after{content:'♔';position:absolute;inset:0;display:grid;place-items:center;font-size:65%;color:var(--fg);font-weight:800}
+.tut-cell.dot::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;font-size:65%;color:var(--ink);opacity:.55}
+.tut-cell.region1{background:var(--r0)}.tut-cell.region2{background:var(--r1)}.tut-cell.region3{background:var(--r2)}.tut-cell.region4{background:var(--r3)}
+.tut-nav{display:flex;justify-content:space-between;margin-top:10px}.tut-nav .b{flex:1}
+.new{animation:pulse 2s infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id=app>
+<section class=s id=home><svg class=lg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg><h1>Kings</h1>
+<div class=w><button class="b p" id=pl>Play</button><button class=b id=co>Continue</button><button class=b id=hw>How to play</button><button class=b id=se>Stats &amp; settings</button></div><button class=b id=th></button></section>
+<section class=s id=setup><h2>New puzzle</h2><div class=sg id=sz></div><div class="sg d" id=df></div><div class=nt id=rs></div>
+<div class=w><div class=row><input id=sd inputmode=numeric placeholder="Seed or 10-H-48213" maxlength=14 aria-label=Seed><button class=b id=rn>Random</button></div><button class="b p" id=go>Start</button><button class=b id=bk>Back</button></div></section>
+<section class=s id=game><div class=tb style="grid-area:t"><button class=b id=mn aria-label=Menu>☰</button><div class=tm id=tm>0:00</div><button class=b id=t2 aria-label=Theme>◐</button></div>
+<div id=bd class=bd role=grid aria-label="Kings board" style="grid-area:b"></div>
+<div class=hp id=hp><div id=hx></div><div class=row id=hb><button class="b p" id=ap>Apply</button><button class=b id=dm>Dismiss</button></div></div>
+<div class=bb><button class=b id=un>Undo</button><button class=b id=hi>Hint</button><button class=b id=rt>Reset</button></div></section>
+</div><div id=ov></div>
+<script id=eng>
+const LIM={E:30,M:60,H:40,X:70},TN={E:0,M:140,H:60,X:100},MX={E:3,M:4,H:6,X:7},SK={E:2.2,M:1.4,H:.8,X:.4};
+const mb=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hs=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
+const rg=n=>[...Array(n).keys()],sh=(a,R)=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},pc=m=>{let n=0;for(;m;m&=m-1)n++;return n};
+// one king per row and column, none touching
+function place(N,R){const s=[],u=[];const go=r=>{if(r==N)return 1;for(const c of sh(rg(N),R)){if(u[c]||r&&Math.abs(c-s[r-1])<2)continue;u[c]=1;s[r]=c;if(go(r+1))return 1;u[c]=0}};go(0);return s}
+const nb4=(N,i)=>{const y=i/N|0,x=i%N,a=[];if(y)a.push(i-N);if(y<N-1)a.push(i+N);if(x)a.push(i-1);if(x<N-1)a.push(i+1);return a};
+// exact row-by-row search with dead-state memo; blocked cells have region -1. fr/fc force a king; sol = solution to differ from
+function dfs(N,g,fr,fc,sol){const dead=new Set(),p=[];let u=0,m=0,res=null;
+ const go=(y,l,on)=>{if(y==N){if(on)return 0;res=p.slice();return 1}const k=(u*4096+m)*16+l+1;if(!on&&dead.has(k))return 0;
+  for(let x=0;x<N;x++){if(y==fr&&x!=fc||u>>x&1||l>=0&&x-l<2&&l-x<2)continue;const v=g[y*N+x];if(v<0||m>>v&1)continue;
+   u|=1<<x;m|=1<<v;p[y]=x;if(go(y+1,x,on&&sol[y]==x))return 1;u&=~(1<<x);m&=~(1<<v)}
+  if(!on)dead.add(k);return 0};
+ return go(0,-1,!!sol)?res:null}
+const has=(N,g,i)=>dfs(N,g,i/N|0,i%N,null),alt=(N,g,sol)=>dfs(N,g,-1,-1,sol);
+// does region A stay connected (and non-empty) without cell x?
+function conn(N,g,A,x){let s=-1,n=0;for(let i=0;i<N*N;i++)if(g[i]==A&&i!=x){n++;if(s<0)s=i}if(!n)return 0;const e=new Set([s]),st=[s];while(st.length){const i=st.pop();for(const j of nb4(N,i))if(j!=x&&g[j]==A&&!e.has(j)){e.add(j);st.push(j)}}return e.size==n}
+// kill alternate solutions by moving one of their king cells into a neighbouring region
+function repair(N,g,sol,R,M){const K=new Set(sol.map((c,r)=>r*N+c)),mv=x=>{const A=g[x];if(K.has(x)||!conn(N,g,A,x))return 0;const B=nb4(N,x).map(j=>g[j]).filter(v=>v!=A);if(!B.length)return 0;g[x]=B[R()*B.length|0];return 1};
+ for(let it=0;it<M;it++){const a=alt(N,g,sol);if(!a)return 1;let ok=0;for(const x of sh(a.map((c,r)=>r*N+c),R))if(mv(x)){ok=1;break}
+  for(let t=0;t<40&&!ok;t++)ok=mv(R()*N*N|0)}return 0}
+// grow regions from the kings; a cell joins a region only if that creates no second solution
+function growU(N,s,R,sk){const g=Array(N*N).fill(-1),w=rg(N).map(()=>Math.exp(sk*(R()*2-1)));s.forEach((c,r)=>g[r*N+c]=r);
+ const adj=x=>[...new Set(nb4(N,x).map(j=>g[j]).filter(v=>v>=0))];let rem=rg(N*N).filter(i=>g[i]<0);
+ for(;;){let pr=0;const nx=[];sh(rem,R);
+  for(const x of rem){const rs=adj(x);if(!rs.length){nx.push(x);continue}
+   const o=rs.map(v=>[Math.log(R()+1e-9)/w[v],v]).sort((a,b)=>b[0]-a[0]);let ok=0;
+   for(const[,v]of o){g[x]=v;if(!has(N,g,x)){ok=1;break}}
+   if(ok)pr=1;else{g[x]=-1;nx.push(x)}}
+  rem=nx;if(!rem.length)return g;if(!pr)break}
+ if(rem.length>9)return null;
+ while(rem.length){const x=rem.shift(),rs=adj(x);if(!rs.length){rem.push(x);continue}g[x]=rs[R()*rs.length|0]}
+ return repair(N,g,s,R,60)?g:null}
+// forced-chain layout: region j is solved at step j by a single-cell deduction, the last region is the connected remainder, so the puzzle is unique by construction
+function easy(N,s,R){const ord=sh(rg(N),R),t=[],d=Array(N*N).fill(99),g=Array(N*N).fill(-1);ord.forEach((r,i)=>t[r]=i);const ks=ord.map(r=>r*N+s[r]);
+ s.forEach((c,r)=>{for(let i=0;i<N*N;i++){const y=i/N|0,x=i%N;if(y==r||x==c||Math.abs(y-r)<2&&Math.abs(x-c)<2)d[i]=Math.min(d[i],t[r])}g[r*N+c]=t[r]});
+ const ok=x=>{let tot=1;for(let i=0;i<N*N;i++)if(g[i]<0&&i!=x)tot++;const e=new Set([ks[N-1]]),st=[ks[N-1]];while(st.length){const i=st.pop();for(const j of nb4(N,i))if(g[j]<0&&j!=x&&!e.has(j)){e.add(j);st.push(j)}}return e.size==tot};
+ if(!ok(-1))return null;
+ for(let j=1;j<N-1;j++){const sz=2+(R()*N*1.4|0);let n=1;
+  while(n<sz){const c=[];for(let i=0;i<N*N;i++)if(g[i]<0&&d[i]<j&&nb4(N,i).some(q=>g[q]==j))c.push(i);let f=0;for(const x of sh(c,R))if(ok(x)){g[x]=j;n++;f=1;break}if(!f)break}}
+ return g.map(v=>v<0?N-1:v)}
+// units: 0..N-1 regions, N..2N-1 rows, 2N..3N-1 columns
+function mk(N,g){const u=rg(3*N).map(()=>[]);g.forEach((v,i)=>{u[v].push(i);u[N+(i/N|0)].push(i);u[2*N+i%N].push(i)});return{N,g,u}}
+const init=G=>({c:new Uint8Array(G.N*G.N).fill(1),d:new Uint8Array(3*G.N)}),cl=s=>({c:s.c.slice(),d:s.d.slice()});
+function put(G,s,i){const{N,g,u}=G,y=i/N|0,x=i%N;for(const k of[g[i],N+y,2*N+x]){s.d[k]=1;for(const j of u[k])s.c[j]=0}for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(y+a>=0&&y+a<N&&x+b>=0&&x+b<N)s.c[(y+a)*N+x+b]=0}
+function*cmb(a,k,i=0,c=[]){if(c.length==k){yield c;return}for(let j=i;j<a.length;j++){c.push(a[j]);yield*cmb(a,k,j+1,c);c.pop()}}
+// technique ladder: simplest applicable step, {bad} on contradiction, null when stuck
+function step(G,s,mx){const{N,g,u}=G,L=[],xf=[j=>g[j],j=>j/N|0,j=>j%N];
+ for(let k=0;k<3*N;k++)if(!s.d[k]){L[k]=u[k].filter(j=>s.c[j]);if(!L[k].length)return{bad:k}}
+ for(let k=0;k<3*N;k++)if(L[k]&&L[k].length==1)return{t:1,xs:[k],pl:L[k][0],ca:u[k]};
+ for(const[t,k0,k1,xts]of[[3,1,1,[0]],[4,1,1,[1,2]],[5,2,3,[0,1,2]]]){if(t>mx)return null;
+  for(let k=k0;k<=k1;k++)for(const xt of xts)for(let yt=0;yt<3;yt++){if(xt==yt||xt&&yt)continue;
+   const A=rg(N).map(v=>xt*N+v).filter(v=>L[v]),M=A.map(v=>L[v].reduce((m,j)=>m|1<<xf[yt](j),0));
+   for(const c of cmb(rg(A.length),k)){const m=c.reduce((q,i)=>q|M[i],0);if(pc(m)!=k)continue;
+    const xs=c.map(i=>A[i]),xi=xs.map(v=>v-xt*N),e=[];
+    for(let y=0;y<N;y++)if(m>>y&1)for(const j of u[yt*N+y])if(s.c[j]&&!xi.includes(xf[xt](j)))e.push(j);
+    if(e.length)return{t,xs,ys:rg(N).filter(y=>m>>y&1).map(y=>yt*N+y),el:e,ca:xs.flatMap(v=>L[v])}}}}
+ if(mx>5)for(let i=0;i<N*N;i++)if(s.c[i]){const t=cl(s);put(G,t,i);for(let k=0;k<3*N;k++)if(!t.d[k]&&!u[k].some(j=>t.c[j]))return{t:6,xs:[k],el:[i],ca:L[k]}}
+ if(mx>6)for(let i=0;i<N*N;i++)if(s.c[i]){const t=cl(s);put(G,t,i);let n=0,q;while(q=step(G,t,4)){if(q.bad!=null)return{t:7,xs:[],el:[i],ca:[i],d:n};ap(G,t,q);n++}}
+ return null}
+const ap=(G,s,q)=>{if(q.pl!=null)put(G,s,q.pl);else for(const j of q.el)s.c[j]=0};
+function grade(G,mx){const s=init(G),n=Array(8).fill(0);let h=0,dp=0,q;while(q=step(G,s,mx)){if(q.bad!=null)return{left:99,n,h,dp};n[q.t]++;h=Math.max(h,q.t);dp=Math.max(dp,q.d||0);ap(G,s,q)}return{left:s.d.slice(0,G.N).filter(v=>!v).length,n,h,dp}}
+const cost=(r,D)=>r.left?10+r.left:D=='M'?Math.max(0,3-r.h):D=='H'?Math.max(0,5-r.h):D=='X'?(r.n[7]?0:8-r.h):0;
+function*gen(N,D,seed){const R=mb(hs(N+'-'+D+'-'+seed)),mx=MX[D];
+ for(let a=0;a<LIM[D]*(N<9?4:1);a++){yield;const sol=place(N,R),d=sol.slice(1).map((c,i)=>c-sol[i]);if(d.every(x=>x==d[0]))continue;
+  const g=D=='E'||D=='M'?easy(N,sol,R):growU(N,sol,R,SK[D]);if(!g)continue;const K=new Set(sol.map((c,r)=>r*N+c)),z=Array(N).fill(0);g.forEach(v=>z[v]++);
+  let r=grade(mk(N,g),mx),c=cost(r,D);
+  for(let t=0;t<TN[D]&&c>0;t++){const x=R()*N*N|0;if(K.has(x))continue;const A=g[x],Bs=nb4(N,x).map(j=>g[j]).filter(v=>v!=A);if(!Bs.length||z[A]<2||!conn(N,g,A,x))continue;
+   const B=Bs[R()*Bs.length|0];if(z[B]>=2.6*N)continue;g[x]=B;if(has(N,g,x)){g[x]=A;continue}
+   const r2=grade(mk(N,g),mx),c2=cost(r2,D);if(c2<=c){r=r2;c=c2;z[A]--;z[B]++}else g[x]=A}
+  if(!c&&!alt(N,g,sol))return{N,D,seed,reg:g,sol,pm:sh(rg(N),R)}}
+ return null}
+</script>
+<script>
+const FE={E:'11111111',M:'11111111',H:'11111111',X:'11111111'}; // min-size table, filled from offline tests
+const PL=['#a8bde0','#93d0d6','#d0f0fc','#a58f7e','#fdd5a8','#b8a8e8','#9ecb9a','#f29c9c','#e0b8e8','#f2dabc','#fd9e72','#f2e49c'],CN=['blue','teal','ice','mocha','apricot','violet','sage','rose','lilac','sand','orange','butter'],DN={E:'Easy',M:'Medium',H:'Hard',X:'Hell'},TQ=['Check','Forced single','Propagation','Region to line','Line to region','Group confinement','Adjacency contradiction','Forcing chain'];
+const CR='<i></i><svg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg>',REASON='Needs a larger board for this logic depth.';
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+let mem={};const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]}},sv=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){nsw||(nsw=1,toast('Progress cannot be saved in this browser.'))}};
+let ST=Object.assign({th:'sys',err:1,auto:1,hap:1,snd:1},ld('set')),ZS=Object.assign({n:0,b:{}},ld('stats')),S=null,cells=[],sel={N:8,D:'E'},last=performance.now(),cancel=null,scr='home',pI=-1,pN=0,pA=0,nsw=0;
+const fmt=ms=>{const s=ms/1000|0;return(s/60|0)+':'+String(s%60).padStart(2,'0')},nxt={light:'dark',dark:'sys',sys:'light'};
+function toast(m){const e=E('div','ts',m);document.body.append(e);setTimeout(()=>e.remove(),2800)}
+const vib=p=>{if(ST.hap&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
+// sounds are synthesised with Web Audio, so they follow the headphones and the media volume
+let AC;const snd=k=>{if(!ST.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.state=='suspended'&&AC.resume();const t=AC.currentTime,tn=(f,d,ty,v,a)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t+a);g.gain.linearRampToValueAtTime(v,t+a+.012);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);o.connect(g);g.connect(AC.destination);o.start(t+a);o.stop(t+a+d+.03)};
+ ({dot:()=>tn(540,.08,'triangle',.07,0),king:()=>{tn(392,.2,'sine',.13,0);tn(587,.24,'sine',.1,.07)},undo:()=>tn(300,.1,'triangle',.06,0),err:()=>{tn(170,.2,'square',.04,0);tn(150,.2,'square',.04,.09)},hint:()=>{tn(660,.12,'sine',.08,0);tn(880,.18,'sine',.07,.09)},win:()=>[523,659,784,1047,1319].forEach((f,i)=>tn(f,.45,'sine',.1,i*.1))})[k]()}catch(e){}};
+function wave(){cells.forEach((c,i)=>{if(S.kg[i])c.style.setProperty('--w',(i/S.N|0)*80+'ms')});for(let i=0;i<44;i++){const e=E('b','cf');e.style.cssText='--x:'+Math.random()*100+'vw;--r:'+(Math.random()*720-360)+'deg;--t:'+(1.5+Math.random()*1.3)+'s;--c:'+PL[i%12]+';--s:'+(6+Math.random()*8)+'px';document.body.append(e);setTimeout(()=>e.remove(),3200)}}
+const dk=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),b=[30,36,46];return'#'+c.map((v,i)=>Math.round(v*.56+b[i]*.44).toString(16).padStart(2,'0')).join('')};
+function theme(){const d=ST.th=='dark'||ST.th=='sys'&&matchMedia('(prefers-color-scheme:dark)').matches,r=document.documentElement;r.dataset.t=d?'d':'l';PL.forEach((h,i)=>r.style.setProperty('--r'+i,d?dk(h):h));$('meta[name=theme-color]').content=d?'#161b22':'#f5f1ed';$('#th').textContent={light:'☀ Light',dark:'☾ Dark',sys:'◐ Auto'}[ST.th]}
+function show(n){document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id==n));scr=n}
+const clo=()=>{$('#ov').className='';$('#ov').innerHTML=''};
+function mo(h,bs){const o=$('#ov'),c=E('div','cd',h);bs.forEach(([t,f,p])=>{const b=E('button','b'+(p?' p':''),t);b.onclick=()=>{clo();f&&f()};c.append(b)});o.innerHTML='';o.append(c);o.className='on'}
+function home(){sav();show('home');$('#co').style.display=ld('game')?'':'none';if(!ld('htp_seen'))$('#hw').classList.add('new')}
+function sav(){if(S)sv('game',S.done?null:{N:S.N,D:S.D,seed:S.seed,reg:S.reg,pm:S.pm,kg:S.kg,md:S.md,h:S.h,t:Math.round(S.t),go:S.go})}
+function setup(){const z=$('#sz'),d=$('#df'),f=k=>FE[k][sel.N-5]=='1';if(!f(sel.D))sel.D=['X','H','M','E'].find(f)||'E';z.innerHTML=d.innerHTML='';
+ for(let n=5;n<=12;n++){const b=E('button','b'+(n==sel.N?' on':''),n);b.setAttribute('aria-label',n+' by '+n);b.onclick=()=>{sel.N=n;setup()};z.append(b)}
+ for(const k of['E','M','H','X']){const o=f(k),b=E('button','b'+(k==sel.D?' on':'')+(o?'':' dim'),DN[k]);b.onclick=()=>{if(o){sel.D=k;setup()}else $('#rs').textContent=REASON};d.append(b)}$('#rs').textContent=''}
+// generation in a Blob worker, chunked main-thread fallback
+function make(N,D,seed,cb){let w,u,dead=0;const rv=()=>{w&&w.terminate();w=0;u&&URL.revokeObjectURL(u);u=0},done=r=>{if(!dead){dead=1;rv();cb(r)}};
+ function chunk(){const it=gen(N,D,seed),f=()=>{if(dead)return;const r=it.next();r.done?done(r.value):setTimeout(f,0)};f()}
+ try{const src=document.getElementById('eng').textContent+';onmessage=e=>{const[N,D,s]=e.data,it=gen(N,D,s);let r;do r=it.next();while(!r.done);postMessage(r.value)}';
+  u=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));w=new Worker(u);w.onmessage=e=>done(e.data);w.onerror=()=>{rv();chunk()};w.postMessage([N,D,seed])}catch(e){chunk()}
+ return()=>{dead=1;rv()}}
+function loading(N,D,seed,fx,tr=0){let shown=0;const t=setTimeout(()=>{shown=1;mo('<svg class=lg viewBox="0 0 24 24" style="animation:pl .8s ease-in-out infinite alternate;margin:auto"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg><p>Building your puzzle</p>',[['Cancel',()=>{cancel&&cancel();cancel=null}]])},300);
+ cancel=make(N,D,seed,r=>{clearTimeout(t);cancel=null;if(!r&&!fx&&tr<3)return loading(N,D,String(Math.random()*99999+1|0),0,tr+1);shown&&clo();r?begin({N,D,seed,reg:r.reg,pm:r.pm}):$('#rs').textContent='No puzzle found for that seed. Try another.'})}
+function begin(p){S={...p,kg:Array(p.N*p.N).fill(0),md:Array(p.N*p.N).fill(0),h:[],t:0,go:0,done:0,hn:null};S.G=mk(p.N,p.reg);build();paint();show('game');sav()}
+function build(){const{N,reg,pm}=S,b=$('#bd');b.innerHTML='';b.className='bd';b.style.setProperty('--cs','calc(var(--bs) / '+N+')');b.style.gridTemplateColumns='repeat('+N+',1fr)';cells=[];
+ for(let i=0;i<N*N;i++){const y=i/N|0,x=i%N,c=E('div','c'+(y?reg[i-N]!=reg[i]?' bt':'':' y0')+(x?reg[i-1]!=reg[i]?' bl':'':' x0'),CR);c.dataset.i=i;c.tabIndex=0;c.setAttribute('role','gridcell');c.style.background='var(--r'+pm[reg[i]]+')';c.style.setProperty('--d',(x+y)*24+'ms');b.append(c);cells.push(c)}b.classList.add('in');setTimeout(()=>b.classList.remove('in'),1600)}
+function errs(){const{N,reg,kg}=S,K=[],e=new Set;kg.forEach((v,i)=>v&&K.push(i));
+ for(let a=0;a<K.length;a++)for(let b=a+1;b<K.length;b++){const i=K[a],j=K[b],y=i/N|0,x=i%N,v=j/N|0,w=j%N;if(y==v||x==w||reg[i]==reg[j]||Math.abs(y-v)<2&&Math.abs(x-w)<2){e.add(i);e.add(j)}}return{K,e}}
+function auto(K){const{N,reg}=S,A=new Uint8Array(N*N);for(const i of K){const y=i/N|0,x=i%N;for(let j=0;j<N*N;j++){const v=j/N|0,w=j%N;if(j!=i&&(v==y||w==x||reg[j]==reg[i]||Math.abs(v-y)<2&&Math.abs(w-x)<2))A[j]=1}}return A}
+function paint(){const{K,e}=errs(),A=ST.auto?auto(K):[],h=S.hn,hc=new Set(h&&h.ca||[]),he=new Set(h?(h.el||[]).concat(h.pl!=null?[h.pl]:[]):[]),N=S.N;
+ cells.forEach((c,i)=>{const k=S.kg[i],d=!k&&(S.md[i]||A[i]),t=c.classList;t.toggle('king',!!k);t.toggle('dot',!!d);t.toggle('err',!!(ST.err&&e.has(i)));t.toggle('hc',hc.has(i));t.toggle('he',he.has(i));
+  c.setAttribute('aria-label','Row '+((i/N|0)+1)+', column '+(i%N+1)+', '+CN[S.pm[S.reg[i]]]+' region, '+(k?'king':d?'dot':'empty'))});
+ if(e.size>(S.ec||0)){snd('err');vib([30,40,30])}S.ec=e.size;
+ $('#hx').innerHTML=h?'<div class=hm>'+h.m+'<br><small>'+TQ[h.t||0]+'</small></div>':'<small>Tap a cell for a dot. Double-tap for a king. Hint explains the next logical step.</small>';$('#hb').style.display=h?'flex':'none';$('#ap').style.display=h&&!h.na?'':'none'}
+function act(f){if(S.done)return;S.h.push([S.kg.join(''),S.md.join('')]);f();if(!S.go){S.go=1;last=performance.now()}S.hn=null;paint();chk();sav()}
+function chk(){const{K,e}=errs();if(K.length!=S.N||e.size)return;S.done=1;$('#bd').classList.add('win');sv('game',null);snd('win');vib([30,50,30,50,90]);wave();
+ const k=S.N+'-'+S.D,pb=ZS.b[k],nb=!pb||S.t<pb;ZS.n++;if(nb)ZS.b[k]=Math.round(S.t);sv('stats',ZS);
+ setTimeout(()=>mo('<h2>Solved</h2><div class=tm>'+fmt(S.t)+'</div><p>'+S.N+'×'+S.N+', '+DN[S.D]+', seed '+S.N+'-'+S.D+'-'+S.seed+'</p>'+(nb?'<p><b>New best time</b></p>':''),[['Replay',()=>begin({N:S.N,D:S.D,seed:S.seed,reg:S.reg,pm:S.pm}),1],['New puzzle',()=>{setup();show('setup')}],['Home',home]]),900)}
+function dotTap(i){if(!S||S.done||S.kg[i])return;if(S.md[i]){act(()=>S.md[i]=0);snd('undo');vib(10);return}if(ST.auto&&auto(errs().K)[i])return;act(()=>S.md[i]=1);snd('dot');vib(14)}
+function kingTap(i){if(!S||S.done)return;const w=S.kg[i];act(()=>S.kg[i]=+!w);if(!S.done){snd(w?'undo':'king');vib(w?12:30)}}
+// the first tap acts at once; a second tap on the same cell within 300 ms swaps that dot for a king
+function tap(i){if(!S||S.done)return;const n=performance.now();if(pI==i&&n-pN<300){pI=-1;if(pA){const[k,m]=S.h.pop();S.kg=[...k].map(Number);S.md=[...m].map(Number)}kingTap(i);return}pI=i;pN=n;const l=S.h.length;dotTap(i);pA=S.h.length>l}
+const nm=u=>u<S.N?'<i class=sw style="background:var(--r'+S.pm[u]+')"></i>'+CN[S.pm[u]]:u<2*S.N?'row '+(u-S.N+1):'column '+(u-2*S.N+1),L=a=>a.map(nm).join(' + '),cp=i=>'row '+((i/S.N|0)+1)+', col '+(i%S.N+1);
+const msg=q=>q.t==1?'Only one cell is left in '+nm(q.xs[0])+': '+cp(q.pl)+'. The king goes there.':q.t<6?'Look at '+L(q.xs)+': '+(q.xs.length>1?'they fit':'it fits')+' only in '+L(q.ys)+', so the other cells of '+L(q.ys)+' are out.':q.t==6?'A king at '+cp(q.el[0])+' would leave '+nm(q.xs[0])+' with nowhere for its king.':'A king at '+cp(q.el[0])+' leads to a contradiction after '+q.d+' forced steps, so that cell is out.';
+function hint(){if(!S||S.done)return;const{N,G}=S,{K,e}=errs();
+ if(e.size){S.hn={t:0,na:1,el:[...e],m:'These kings clash: two share a row, column or region, or they touch. Remove one.'};return paint()}
+ const s=init(G);K.forEach(i=>put(G,s,i));const s0=cl(s);S.md.forEach((v,i)=>{if(v)s.c[i]=0});let q=step(G,s,7),n='';if(q&&q.bad!=null){q=step(G,s0,7);n=' Your dots were ignored for this hint.'}
+ S.hn=!q?{na:1,m:'No logical step found from here. Undo a few moves and try again.'}:q.bad!=null?{na:1,m:'A region, row or column has no cell left for its king, so one of your kings is wrong. Undo recent moves.'}:{...q,m:msg(q)+n};snd('hint');vib(12);paint()}
+function sets(){const o=$('#ov'),c=E('div','cd');o.innerHTML='';o.className='on';c.append(E('h2','','Settings'));
+ [['th','Theme'],['snd','Sound'],['hap','Haptics'],['err','Highlight errors'],['auto','Auto-dots']].forEach(([k,t])=>{const b=E('button','b tg'),u=()=>b.innerHTML='<span>'+t+'</span><span>'+(k=='th'?{light:'Light',dark:'Dark',sys:'System'}[ST.th]:k=='hap'&&!navigator.vibrate?'Not supported':ST[k]?'On':'Off')+'</span>';u();b.onclick=()=>{if(k=='th')ST.th=nxt[ST.th];else ST[k]=+!ST[k];sv('set',ST);theme();u();k=='snd'&&snd('king');k=='hap'&&vib(25);S&&S.G&&paint()};c.append(b)});
+ const bt=Object.entries(ZS.b).slice(0,6).map(([k,v])=>{const[n,d]=k.split('-');return'<div class=tg><span>'+n+'×'+n+' '+DN[d]+'</span><b>'+fmt(v)+'</b></div>'}).join('')||'<p>No best times yet</p>';
+ c.insertAdjacentHTML('beforeend','<div class=tg><span>Puzzles solved</span><b>'+ZS.n+'</b></div>'+bt);const x=E('button','b p','Done');x.onclick=clo;c.append(x);o.append(c)}
+$('#bd').addEventListener('pointerup',e=>{const c=e.target.closest('.c');if(c&&e.isPrimary)tap(+c.dataset.i)});
+$('#bd').addEventListener('keydown',e=>{const c=e.target.closest('.c');if(!c)return;if(e.key=='Enter'||e.key==' '){e.preventDefault();dotTap(+c.dataset.i)}if(e.key=='k'||e.key=='K')kingTap(+c.dataset.i);const i=+c.dataset.i,N=S.N,a={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[e.key];if(a){e.preventDefault();const j=i+a;if(cells[j]&&(Math.abs(a)==N||(j/N|0)==(i/N|0)))cells[j].focus()}});
+$('#pl').onclick=()=>{setup();show('setup')};
+$('#co').onclick=()=>{try{const g=ld('game');S={...g,done:0,hn:null,G:mk(g.N,g.reg)};build();paint();show('game')}catch(e){sv('game',null);S=null;$('#co').style.display='none'}};
+$('#se').onclick=sets;$('#th').onclick=$('#t2').onclick=()=>{ST.th=nxt[ST.th];sv('set',ST);theme()};
+$('#rn').onclick=()=>$('#sd').value=String(Math.random()*99999+1|0);$('#bk').onclick=home;
+$('#go').onclick=()=>{let v=$('#sd').value.trim(),N=sel.N,D=sel.D;const m=/^(\d+)-([EMHX])-(\d+)$/i.exec(v);if(m){N=+m[1];D=m[2].toUpperCase();v=m[3]}
+ if(!FE[D]||N<5||N>12||FE[D][N-5]!='1'){$('#rs').textContent=REASON;return}const fx=/^\d+$/.test(v);loading(N,D,fx?v:String(Math.random()*99999+1|0),fx)};
+$('#mn').onclick=()=>mo('<h2>Paused</h2>',[['Resume',0,1],['Settings',sets],['Quit to home',()=>mo('<h2>Quit to home?</h2><p>Your progress is saved.</p>',[['Quit',home,1],['Stay']])]]);
+$('#un').onclick=()=>{if(!S||S.done||!S.h.length)return;const[k,m]=S.h.pop();S.kg=[...k].map(Number);S.md=[...m].map(Number);snd('undo');vib(10);S.hn=null;paint();sav()};
+$('#hi').onclick=hint;$('#dm').onclick=()=>{S.hn=null;paint()};
+$('#ap').onclick=()=>{const q=S.hn;if(q){act(()=>{if(q.pl!=null)S.kg[q.pl]=1;else q.el.forEach(j=>S.md[j]=1)});if(!S.done){snd(q.pl!=null?'king':'dot');vib(q.pl!=null?30:14)}}};
+$('#rt').onclick=()=>mo('<h2>Reset board?</h2><p>This clears every king and dot and restarts the timer.</p>',[['Reset',()=>{S.kg.fill(0);S.md.fill(0);S.h=[];S.t=0;S.go=0;S.hn=null;S.done=0;const b=$('#bd');b.classList.remove('win');b.classList.add('rs');setTimeout(()=>b.classList.remove('rs'),500);snd('undo');vib(15);paint();sav()},1],['Cancel']]);
+function tutorial(){let st=0;const ov=$('#ov');const steps=[{h:'How to play',p:'Place one king in every row, every column, and every coloured region. Kings may not touch — not even diagonally.'},{h:'The goal',p:'Every row needs exactly one king. Every column needs exactly one king. Every coloured region needs exactly one king.'},{h:'Dots and kings',p:'Tap a cell once for a dot (a cell that cannot hold a king). Double-tap for a king.'},{h:'Solve by logic',p:'By using these rules, all the puzzles can be solved. You never need to guess.'},{h:'One solution',p:'Every board has only one solution. Find it with pure deduction.'}];function render(){ov.innerHTML='';ov.className='on';const c=E('div','tut');c.append(E('h2','',steps[st].h));c.append(E('p','',steps[st].p));if(st===2){const grid=E('div','tut-grid');const regions=[0,0,1,1,2,2,3,3,0,1,2,3,0,1,2,3];let state=Array(16).fill(0);for(let i=0;i<16;i++){const cell=E('div','tut-cell region'+(regions[i]+1));cell.onclick=()=>{state[i]=(state[i]+1)%3;cell.classList.toggle('dot',state[i]===1);cell.classList.toggle('king',state[i]===2)};grid.append(cell)}c.append(grid);c.append(E('p','<small>Tap a cell to cycle: empty → dot → king → empty</small>'))}const nav=E('div','tut-nav');if(st>0){const b=E('button','b','Back');b.onclick=()=>{st--;render()};nav.append(b)}if(st<steps.length-1){const b=E('button','b p','Next');b.onclick=()=>{st++;render()};nav.append(b)}else{const b=E('button','b p','Got it');b.onclick=()=>{clo();sv('htp_seen',1);$('#hw').classList.remove('new')};nav.append(b)}c.append(nav);ov.append(c)}render()}$('#hw').onclick=tutorial
+setInterval(()=>{const n=performance.now();if(S&&S.go&&!S.done&&scr=='game'&&!document.hidden&&!$('#ov').className)S.t+=n-last;last=n;if(S)$('#tm').textContent=fmt(S.t)},250);
+addEventListener('pagehide',sav);document.addEventListener('visibilitychange',()=>document.hidden&&sav());
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+theme();home();setTimeout(()=>{if(!ld('htp_seen'))tutorial()},600);
+if('serviceWorker'in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

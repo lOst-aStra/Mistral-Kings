@@ -1,0 +1,30 @@
+node_modules/
+
+# Capacitor / web build artifacts
+www/
+build/
+dist/
+
+# Android
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+*.class
+.gradle/
+build/
+out/
+local.properties
+*.log
+.idea/
+*.iml
+.cxx/
+.externalNativeBuild
+
+# OS
+.DS_Store
+Thumbs.db
+
+# AndroidHarness runtime
+.harness/
