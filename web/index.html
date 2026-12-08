@@ -186,7 +186,7 @@ return null}
 
 </script>
 <script>
-const APP_VER='0.1.0',SCHEMA=1;
+const APP_VER='0.1.1',SCHEMA=1;
 const FE={E:'11111111',M:'11111111',H:'11111111',X:'11111111'}; // min-size table, filled from offline tests
 const PL=['#a8bde0','#93d0d6','#d0f0fc','#a58f7e','#fdd5a8','#b8a8e8','#9ecb9a','#f29c9c','#e0b8e8','#f2dabc','#fd9e72','#f2e49c'],CN=['blue','teal','ice','mocha','apricot','violet','sage','rose','lilac','sand','orange','butter'],DN={E:'Easy',M:'Medium',H:'Hard',X:'Hell'},TQ=['Check','Forced single','Propagation','Region to line','Line to region','Group confinement','Adjacency contradiction','Forcing chain'];
 const CR='<i></i><svg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg>',REASON='Needs a larger board for this logic depth.';
@@ -194,7 +194,7 @@ const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(
 
 // ---- native bridge (Capacitor). Every call is optional: in a plain browser all of these are null. NOT tested on a device by Claude. ----
 const CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
-const plug=n=>{try{return NAT&&CAP.registerPlugin?CAP.registerPlugin(n):null}catch(e){return null}};
+const plug=n=>{try{if(!NAT)return null;if(CAP.Plugins&&CAP.Plugins[n])return CAP.Plugins[n];if(CAP.registerPlugin)return CAP.registerPlugin(n);return null}catch(e){return null}};
 const PA=plug('App'),PH=plug('Haptics'),PS=plug('Share');
 
 // ---- storage: same keys and shapes as the old version, so existing saves keep working. Swap the two functions for Preferences later. ----
@@ -299,8 +299,11 @@ function pause(){mo('<h2>Paused</h2>',[['Resume',0,1],['Settings',sets],['Quit t
 
 // ---- back button: closes a pop-up, else goes up one screen; on Home it returns 0 so the app can exit ----
 function goBack(){if($('#ov').className){if(cancel){cancel();cancel=null}clo();return 1}if(scr=='home')return 0;if(scr=='game'){pause();return 1}home();return 1}
-if(PA)try{PA.addListener('backButton',()=>{if(!goBack())PA.exitApp().catch(()=>{})}).catch(()=>{})}catch(e){}
-addEventListener('keydown',e=>{if(e.key=='Escape'&&goBack()===0){}});
+// back button: try Capacitor App plugin, plus a DOM fallback for safety
+function handleBack(){if(!goBack())try{PA&&PA.exitApp&&PA.exitApp().catch(()=>{})}catch(e){}}
+if(PA)try{PA.addListener('backButton',handleBack).catch(()=>{})}catch(e){}
+document.addEventListener('backbutton',handleBack,false);
+addEventListener('keydown',e=>{if(e.key=='Escape'&&goBack()===0)handleBack()});
 
 $('#pl').onclick=()=>{setup();show('setup')};
 $('#co').onclick=()=>{try{const g=ld('game');S={...g,done:0,hn:null,G:mk(g.N,g.reg)};build();paint();show('game')}catch(e){sv('game',null);S=null;$('#co').style.display='none'}};
@@ -335,7 +338,7 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
 
 theme();home();$('#ver').textContent='v'+APP_VER;
 // branded start screen: visible from the first paint, gone about 1 s after launch, never waits on anything else
-const ldEl=$('#ld');setTimeout(()=>{ldEl.classList.add('out');setTimeout(()=>ldEl.remove(),400)},Math.max(250,1000-performance.now()));
+const ldEl=$('#ld');setTimeout(()=>{ldEl.classList.add('out');setTimeout(()=>ldEl.remove(),200)},Math.max(0,400-performance.now()));
 setTimeout(()=>{if(!ld('htp_seen')&&scr=='home'&&!$('#ov').className)tutorial()},1200);
 if('serviceWorker'in navigator&&!NAT&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 

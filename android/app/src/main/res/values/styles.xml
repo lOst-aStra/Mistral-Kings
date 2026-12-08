@@ -17,7 +17,9 @@
     </style>
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-        <item name="android:background">@drawable/splash</item>
+        <!-- branded splash: brand colour + crown icon, no white flash -->
+        <item name="android:windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash</item>
         <item name="android:windowBackground">@color/ic_launcher_background</item>
     </style>
 </resources>
