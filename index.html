@@ -297,13 +297,18 @@ $('#bd').addEventListener('keydown',e=>{const c=e.target.closest('.c');if(!c)ret
 
 function pause(){mo('<h2>Paused</h2>',[['Resume',0,1],['Settings',sets],['Quit to home',()=>mo('<h2>Quit to home?</h2><p>Your progress is saved.</p>',[['Quit',home,1],['Stay']])]])}
 
-// ---- back button: closes a pop-up, else goes up one screen; on Home it returns 0 so the app can exit ----
+// ---- back button: closes a pop-up, else goes up one screen; on Home it exits the app ----
 function goBack(){if($('#ov').className){if(cancel){cancel();cancel=null}clo();return 1}if(scr=='home')return 0;if(scr=='game'){pause();return 1}home();return 1}
-// back button: try Capacitor App plugin, DOM fallback, and Android keyCode 4
-function handleBack(){if(!goBack())try{PA&&PA.exitApp&&PA.exitApp().catch(()=>{})}catch(e){}}
+// handleBack: explicit, no side-effects in conditions
+function handleBack(){
+  if($('#ov').className){if(cancel){cancel();cancel=null}clo();return}
+  if(scr=='home'){try{PA&&PA.exitApp&&PA.exitApp().catch(()=>{})}catch(e){};return}
+  if(scr=='game'){try{pause()}catch(e){console.error('pause failed',e)};return}
+  home()
+}
 if(PA)try{PA.addListener('backButton',handleBack).catch(()=>{})}catch(e){}
 document.addEventListener('backbutton',handleBack,false);
-addEventListener('keydown',e=>{if((e.key=='Escape'||e.keyCode==4||e.keyCode==27)&&goBack()===0)handleBack()});
+addEventListener('keydown',e=>{if(e.key=='Escape'||e.keyCode==4||e.keyCode==27)handleBack()});
 
 $('#pl').onclick=()=>{setup();show('setup')};
 $('#co').onclick=()=>{try{const g=ld('game');S={...g,done:0,hn:null,G:mk(g.N,g.reg)};build();paint();show('game')}catch(e){sv('game',null);S=null;$('#co').style.display='none'}};
