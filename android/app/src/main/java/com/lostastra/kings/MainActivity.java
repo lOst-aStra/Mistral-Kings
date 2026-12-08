@@ -1,4 +1,4 @@
-package com.kings.game;
+package com.lostastra.kings;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
