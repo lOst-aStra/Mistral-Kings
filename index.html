@@ -300,10 +300,14 @@ function pause(){mo('<h2>Paused</h2>',[['Resume',0,1],['Settings',sets],['Quit t
 // ---- back button: closes a pop-up, else goes up one screen; on Home it exits the app ----
 function goBack(){if($('#ov').className){if(cancel){cancel();cancel=null}clo();return 1}if(scr=='home')return 0;if(scr=='game'){pause();return 1}home();return 1}
 // handleBack: explicit, no side-effects in conditions
+let _backLock=0;
 function handleBack(){
-  if($('#ov').className){if(cancel){cancel();cancel=null}clo();return}
+  const now=Date.now();
+  if(now-_backLock<400)return;
+  _backLock=now;
+  if($('#ov').className&&scr!=='game'){if(cancel){cancel();cancel=null}clo();return}
   if(scr=='home'){try{PA&&PA.exitApp&&PA.exitApp().catch(()=>{})}catch(e){};return}
-  if(scr=='game'){try{pause()}catch(e){console.error('pause failed',e)};return}
+  if(scr=='game'){try{pause()}catch(e){};return}
   home()
 }
 if(PA)try{PA.addListener('backButton',handleBack).catch(()=>{})}catch(e){}
