@@ -307,7 +307,7 @@ function handleBack(){
   _backLock=now;
   if($('#ov').className&&scr!=='game'){if(cancel){cancel();cancel=null}clo();return}
   if(scr=='home'){try{PA&&PA.exitApp&&PA.exitApp().catch(()=>{})}catch(e){};return}
-  if(scr=='game'){try{pause()}catch(e){};return}
+  if(scr=='game'){try{pause()}catch(e){alert('pause err:'+e)};return}
   home()
 }
 if(PA)try{PA.addListener('backButton',handleBack).catch(()=>{})}catch(e){}
