@@ -1,0 +1,39 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name=color-scheme content="light dark">
+<meta name=theme-color content="#f5f1ed"><meta name=apple-mobile-web-app-capable content=yes><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=Kings>
+<script>/* flash guard: pick light or dark BEFORE the first paint, from the saved setting (default: follow the phone) */
+try{var s=JSON.parse(localStorage.getItem('set')),t=s&&s.th;document.documentElement.dataset.t=t=='dark'||t!='light'&&matchMedia('(prefers-color-scheme:dark)').matches?'d':'l'}catch(e){}</script>
+<link rel=manifest href=manifest.webmanifest>
+<link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23a8bde0'/%3E%3Cpath d='M136 368h240l18-150-75 60-63-105-63 105-75-60z' fill='%2326262b' stroke='%2326262b' stroke-width='28' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Kings: Logic Puzzle</title><style>
+/*CSS*/
+</style></head><body>
+<div class=ld id=ld role=img aria-label="Kings"><svg class=lg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg><h1>Kings</h1></div>
+<div id=app>
+<section class=s id=home><svg class=lg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg><h1>Kings</h1><div class=tag>Logic puzzle</div>
+<div class=w><button class="b p" id=co>Continue</button><button class=b id=pl>Play</button><button class="b dim" id=dy>Daily puzzle<span class=pill>Soon</span></button><button class=b id=st>Stats</button><button class=b id=se>Settings</button></div></section>
+
+<section class=s id=setup><h2>New puzzle</h2><div class=sg id=sz></div><div class="sg d" id=df></div><div class=nt id=rs></div>
+<div class=w><div class=row><input id=sd inputmode=numeric placeholder="Seed or 10-H-48213" maxlength=14 aria-label=Seed><button class=b id=rn>Random</button></div><button class="b p" id=go>Start</button><button class=b id=bk>Back</button></div></section>
+
+<section class=s id=game><div class=tb style="grid-area:t"><button class=b id=mn aria-label=Menu>☰</button><div class=tm id=tm>0:00</div><button class=b id=t2 aria-label="Switch light or dark">◐</button></div>
+<div id=bd class=bd role=grid aria-label="Kings board" style="grid-area:b"></div>
+<div class=hp id=hp><div id=hx></div><div class=row id=hb><button class="b p" id=ap>Apply</button><button class=b id=dm>Dismiss</button></div></div>
+<div class=bb><button class=b id=un>Undo</button><button class=b id=hi>Hint</button><button class=b id=rt>Reset</button></div></section>
+
+<section class="s top" id=settings><div class=hd><button class="b ic" id=bs aria-label=Back>←</button><h2>Settings</h2></div>
+<div class=pg><div id=sbody class=col></div><div class=lbl>Help</div><button class=b id=sh1>How to play</button><div class=lbl>About</div><div class=li><span>Kings: Logic Puzzle</span><b id=ver></b></div></div></section>
+
+<section class="s top" id=stats><div class=hd><button class="b ic" id=bt aria-label=Back>←</button><h2>Stats</h2></div>
+<div class=pg><div id=tbody class=col></div></div></section>
+
+<section class=s id=win><svg class=lg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg><h2>Solved</h2><div id=wbody class=col style="align-items:center"></div>
+<div class=w><button class="b p" id=wnx>Next puzzle</button><button class=b id=wrp>Replay</button><button class=b id=wsh>Share</button><button class=b id=bw>Home</button></div></section>
+</div><div id=ov></div>
+<script id=eng>
+/*ENGINE*/
+</script>
+<script>
+/*APP*/
+</script></body></html>

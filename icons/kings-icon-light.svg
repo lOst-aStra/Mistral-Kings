@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Kings: Logic Puzzle icon (light)</title>
+  <rect width="512" height="512" fill="#f5f1ed"/>
+  <path transform="translate(256 256) scale(12.5) translate(-12 -12)" d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z" fill="#26262b" stroke="#26262b" stroke-width="2" stroke-linejoin="round"/>
+</svg>
