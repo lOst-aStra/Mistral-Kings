@@ -61,8 +61,16 @@ return null}
 const ap=(G,s,q)=>{if(q.pl!=null)put(G,s,q.pl);else for(const j of q.el)s.c[j]=0};
 function grade(G,mx){const s=init(G),n=Array(8).fill(0);let h=0,dp=0,q;while(q=step(G,s,mx)){if(q.bad!=null)return{left:99,n,h,dp};n[q.t]++;h=Math.max(h,q.t);dp=Math.max(dp,q.d||0);ap(G,s,q)}return{left:s.d.slice(0,G.N).filter(v=>!v).length,n,h,dp}}
 const cost=(r,D)=>r.left?10+r.left:D=='M'?Math.max(0,3-r.h):D=='H'?Math.max(0,5-r.h):D=='X'?(r.n[7]?0:8-r.h):0;
-function*gen(N,D,seed){const R=mb(hs(N+'-'+D+'-'+seed)),mx=MX[D];
-for(let a=0;a<LIM[D]*(N<9?4:1);a++){yield;const sol=place(N,R),d=sol.slice(1).map((c,i)=>c-sol[i]);if(d.every(x=>x==d[0]))continue;
+// small boards (5x5, 6x6; Easy/Medium/Hard): pick layouts by what they ask the player to DO, not just by one label.
+// Easy: at most one free king, 2+ region-to-line steps, nothing harder. Medium: no free king, needs line-to-region (or 4+ region-to-line steps).
+// Hard: no free king, 3+ reasoning steps, group confinement (or, 30% of the time, exactly one adjacency step). All boards are balanced (no giant region).
+const SA=900,SG=1.4;
+function fitS(N,D,r,z,R){const e=r.n[3]+r.n[4]+r.n[5]+r.n[6]+r.n[7],s=z.filter(v=>v==1).length;
+if(r.left||Math.max(...z)>2.2*N)return 0;
+return D=='E'?r.h==3&&s<2&&e>=2&&e<=N+1:D=='M'?!s&&(r.h==4||r.h==3&&e>=4):!s&&e>=3&&(r.h==5||r.h==6&&r.n[6]<2&&R()<.3)}
+function*gen(N,D,seed){const R=mb(hs(N+'-'+D+'-'+seed)),mx=MX[D],sm=N<7&&D!='X';
+for(let a=0;a<(sm?SA:LIM[D]*(N<9?4:1));a++){yield;const sol=place(N,R),d=sol.slice(1).map((c,i)=>c-sol[i]);if(d.every(x=>x==d[0]))continue;
+if(sm){const g=growU(N,sol,R,SG);if(!g||alt(N,g,sol))continue;const z=Array(N).fill(0);g.forEach(v=>z[v]++);if(fitS(N,D,grade(mk(N,g),7),z,R))return{N,D,seed,reg:g,sol,pm:sh(rg(N),R)};continue}
 const g=D=='E'||D=='M'?easy(N,sol,R):growU(N,sol,R,SK[D]);if(!g)continue;const K=new Set(sol.map((c,r)=>r*N+c)),z=Array(N).fill(0);g.forEach(v=>z[v]++);
 let r=grade(mk(N,g),mx),c=cost(r,D);
 for(let t=0;t<TN[D]&&c>0;t++){const x=R()*N*N|0;if(K.has(x))continue;const A=g[x],Bs=nb4(N,x).map(j=>g[j]).filter(v=>v!=A);if(!Bs.length||z[A]<2||!conn(N,g,A,x))continue;
