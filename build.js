@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const D = __dirname, rd = f => fs.readFileSync(path.join(D, 'src', f), 'utf8');
 const ENGINE_SHA256 = 'd9514719e3d48dd4c96fa6c8796a10c8c39c6076b5162e86e11c03667ce0fc1e'; // verified 9 Dec 2026: golden check PASS (v2 engine: reworked 5x5/6x6 Easy/Medium/Hard)
 
-const engine = rd('engine.js'), css = rd('app.css'), app = rd('app.js'), packs = rd('packs.json'), learn = rd('learn.json'); let html = rd('index.template.html');
+const engine = rd('engine.js'), css = rd('app.css'), app = rd('app.js') + rd('money.js'), packs = rd('packs.json'), learn = rd('learn.json'); let html = rd('index.template.html');
 const sha = crypto.createHash('sha256').update(engine).digest('hex');
 if (sha !== ENGINE_SHA256 && !process.argv.includes('--allow-engine-change')) {
   console.error('STOP: src/engine.js differs from the verified engine.\n  expected ' + ENGINE_SHA256 + '\n  found    ' + sha +

@@ -4,4 +4,5 @@
     <string name="title_activity_main">Kings: Logic Puzzle</string>
     <string name="package_name">com.lostastra.kings</string>
     <string name="custom_url_scheme">com.lostastra.kings</string>
+  <string name="admob_app_id">ca-app-pub-7807245061346738~9403155094</string>
 </resources>
