@@ -7,6 +7,7 @@ try{var s=JSON.parse(localStorage.getItem('set')),t=s&&s.th,r=document.documentE
 <link rel=manifest href=manifest.webmanifest>
 <link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23a8bde0'/%3E%3Cpath d='M136 368h240l18-150-75 60-63-105-63 105-75-60z' fill='%2326262b' stroke='%2326262b' stroke-width='28' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Kings: Logic Puzzle</title><style>
+/*FONTS*/
 /*CSS*/
 </style></head><body>
 <svg width=0 height=0 style="position:absolute" aria-hidden=true><defs>
@@ -26,6 +27,7 @@ try{var s=JSON.parse(localStorage.getItem('set')),t=s&&s.th,r=document.documentE
 <symbol id=i-play viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
 <symbol id=i-zoom viewBox="0 0 24 24"><circle cx=11 cy=11 r=6.5 /><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></symbol>
 <symbol id=i-book viewBox="0 0 24 24"><path d="M4.5 5.5c2.7-.9 5.2-.7 7.5.9v12.6c-2.3-1.6-4.8-1.8-7.5-.9z"/><path d="M19.5 5.5c-2.7-.9-5.2-.7-7.5.9v12.6c2.3-1.6 4.8-1.8 7.5-.9z"/></symbol>
+<symbol id=i-lock viewBox="0 0 24 24"><rect x=5 y=11 width=14 height=9 rx=2.5 /><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></symbol>
 <symbol id=i-flag viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4.5h11l-2.2 4 2.2 4H6"/></symbol>
 </defs></svg>
 <div class=ld id=ld role=img aria-label="Kings"><div class=medal><svg class=lg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg></div><h1>Kings</h1></div>
@@ -47,8 +49,8 @@ try{var s=JSON.parse(localStorage.getItem('set')),t=s&&s.th,r=document.documentE
 <div class=hd><button class="b ic" id=bk aria-label=Back><svg class=ico><use href="#i-back"/></svg></button><h2>New puzzle</h2></div>
 <div class=su>
 <div class=su-l><div class=lbl>Board size</div><div class=chips id=sz></div><div class=lbl>Level</div><div class=seg id=df></div><div class=nt id=dd></div></div>
-<div class=su-r><div class=pkc id=pk></div><div class=lbl>Seed <span class=opt>(optional)</span></div>
-<div class=row><input id=sd inputmode=numeric placeholder="e.g. 10-H-48213" maxlength=14 aria-label=Seed><button class="b ic" id=rn aria-label="Random seed"><svg class=ico><use href="#i-dice"/></svg></button></div>
+<div class=su-r><div class=lbl>Seed <span class=opt>(optional)</span></div>
+<div class=row><input id=sd type=text inputmode=text autocapitalize=off autocomplete=off spellcheck=false placeholder="10-H-48213 or a shared code" maxlength=420 aria-label="Seed or shared code"><button class="b ic" id=rn aria-label="Random seed"><svg class=ico><use href="#i-dice"/></svg></button></div>
 <div class=nt id=rs></div>
 <button class="b p go" id=go>Start puzzle</button></div>
 </div></section>
@@ -73,9 +75,9 @@ try{var s=JSON.parse(localStorage.getItem('set')),t=s&&s.th,r=document.documentE
 <div class=lb><div id=lbd class=bd role=img aria-label="Example board"></div></div>
 <div class=lc id=lc></div></section>
 
-<section class=s id=win>
-<div class=wl><div class=medal><svg class=lg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg></div><h2>Solved</h2><div id=wbody class=wb></div></div>
-<div class=wr><button class="b p go" id=wnx>Next puzzle</button><div class=g2><button class="b tile" id=wrp><svg class=ico><use href="#i-reset"/></svg>Replay</button><button class="b tile" id=wsh><svg class=ico><use href="#i-share"/></svg>Share</button></div><button class="b tile" id=bw><svg class=ico><use href="#i-home"/></svg>Home</button></div></section>
+<section class=s id=win aria-live=polite>
+<div class=wcard id=wcard><div class=wsum><div class=medal><svg class=lg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg></div><h2>Solved</h2><div class="big tm" id=wtime></div><div id=wbody class=wb></div></div>
+<div class=wr><button class="b p go" id=wnx>Next puzzle</button><div class=g2><button class="b tile" id=wrp><svg class=ico><use href="#i-reset"/></svg>Replay</button><button class="b tile" id=wsh><svg class=ico><use href="#i-share"/></svg>Share</button></div><button class="b tile" id=bw><svg class=ico><use href="#i-home"/></svg>Home</button></div></div></section>
 
 <section class="s top" id=settings>
 <div class=hd><button class="b ic" id=bs aria-label=Back><svg class=ico><use href="#i-back"/></svg></button><h2>Settings</h2></div>
@@ -92,11 +94,11 @@ try{var s=JSON.parse(localStorage.getItem('set')),t=s&&s.th,r=document.documentE
 <div class=ts2><div id=tbd class=bd role=grid aria-label="Practice board"></div><div class=tx><div class=chips id=tchips></div><button class="b sm hidden" id=thi><svg class=ico><use href="#i-hint"/></svg>Hint</button></div></div>
 <div class=tn><button class=b id=tbk>Back</button><button class="b p" id=tnx>Next</button></div></section>
 
-</div><div id=ov></div>
+</div><div id=ov></div><input type=file id=bkf accept=".json,application/json" hidden>
 <script id=eng>
 /*ENGINE*/
 </script>
-<script>const PKD=/*PACKS*/,LND=/*LEARN*/;</script>
+<script>const PKD=/*PACKS*/,LND=/*LEARN*/,FPD=/*FPD*/;</script>
 <script>
 /*APP*/
 </script></body></html>
