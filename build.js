@@ -21,7 +21,7 @@ if (NOFONTS && LIVE) die('--no-fonts and --live-ads cannot be combined: a build 
 // ---------- inputs ----------
 const engine = rd('engine.js'), css0 = rd('app.css'), packs = rd('packs.json'), learn = rd('learn.json'); let html = rd('index.template.html');
 // order matters: pure modules first, then the app, then the pieces that hook into it
-const MODULES = ['sha.js', 'ledger.js', 'dates.js', 'backup.js', 'entitlement.js', 'migrate.js', 'qr-lib.js', 'qrpack.js', 'victory.js', 'pat.js', 'app.js', 'share.js', 'money.js'];
+const MODULES = ['sha.js', 'ledger.js', 'dates.js', 'backup.js', 'entitlement.js', 'migrate.js', 'qr-lib.js', 'qrpack.js', 'victory.js', 'pat.js', 'app.js', 'share.js', 'money.js', 'scan.js'];
 let parts = MODULES.map(f => [f, rd(f)]);
 const sha = crypto.createHash('sha256').update(engine).digest('hex');
 if (sha !== ENGINE_SHA256 && !has('--allow-engine-change')) die('src/engine.js differs from the verified engine.\n  expected ' + ENGINE_SHA256 + '\n  found    ' + sha + '\nIf this is intentional, run the golden check, then build with --allow-engine-change.');
