@@ -28,6 +28,7 @@ try{var s=JSON.parse(localStorage.getItem('set')),t=s&&s.th,r=document.documentE
 <symbol id=i-zoom viewBox="0 0 24 24"><circle cx=11 cy=11 r=6.5 /><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></symbol>
 <symbol id=i-book viewBox="0 0 24 24"><path d="M4.5 5.5c2.7-.9 5.2-.7 7.5.9v12.6c-2.3-1.6-4.8-1.8-7.5-.9z"/><path d="M19.5 5.5c-2.7-.9-5.2-.7-7.5.9v12.6c2.3-1.6 4.8-1.8 7.5-.9z"/></symbol>
 <symbol id=i-lock viewBox="0 0 24 24"><rect x=5 y=11 width=14 height=9 rx=2.5 /><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></symbol>
+<symbol id=i-scan viewBox="0 0 24 24"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5"/><path d="M8.5 8.5h2v2h-2zM13.5 8.5h2v2h-2zM8.5 13.5h2v2h-2zM13.5 13.5h2v2h-2z"/></symbol>
 <symbol id=i-flag viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4.5h11l-2.2 4 2.2 4H6"/></symbol>
 </defs></svg>
 <div class=ld id=ld role=img aria-label="Kings"><div class=medal><svg class=lg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg></div><h1>Kings</h1></div>
@@ -46,14 +47,19 @@ try{var s=JSON.parse(localStorage.getItem('set')),t=s&&s.th,r=document.documentE
 </div></div></section>
 
 <section class="s top" id=setup>
-<div class=hd><button class="b ic" id=bk aria-label=Back><svg class=ico><use href="#i-back"/></svg></button><h2>New puzzle</h2></div>
+<div class=hd><button class="b ic" id=bk aria-label=Back><svg class=ico><use href="#i-back"/></svg></button><h2>New puzzle</h2><button class="b ic" id=qro aria-label="Scan a QR code"><svg class=ico><use href="#i-scan"/></svg></button></div>
 <div class=su>
 <div class=su-l><div class=lbl>Board size</div><div class=chips id=sz></div><div class=lbl>Level</div><div class=seg id=df></div><div class=nt id=dd></div></div>
-<div class=su-r><div class=lbl>Seed <span class=opt>(optional)</span></div>
-<div class=row><input id=sd type=text inputmode=text autocapitalize=off autocomplete=off spellcheck=false placeholder="10-H-48213 or a shared code" maxlength=420 aria-label="Seed or shared code"><button class="b ic" id=rn aria-label="Random seed"><svg class=ico><use href="#i-dice"/></svg></button></div>
+<div class=su-r><div class=lbl>Seed or shared code <span class=opt>(optional)</span></div>
+<div class=row><input id=sd type=text inputmode=text autocapitalize=off autocomplete=off spellcheck=false placeholder="10-H-48213" maxlength=420 aria-label="Seed or shared code"><button class="b ic" id=rn aria-label="Random seed"><svg class=ico><use href="#i-dice"/></svg></button></div>
 <div class=nt id=rs></div>
 <button class="b p go" id=go>Start puzzle</button></div>
 </div></section>
+
+<section class="s top" id=scan>
+<div class=hd><button class="b ic" id=qb aria-label=Back><svg class=ico><use href="#i-back"/></svg></button><h2>Scan QR</h2></div>
+<div class=qbox id=qbox><video id=qv muted playsinline autoplay></video><svg viewBox="0 0 100 100" aria-hidden=true><path d="M5 22V12a7 7 0 0 1 7-7h10M78 5h10a7 7 0 0 1 7 7v10M95 78v10a7 7 0 0 1-7 7H78M22 95H12a7 7 0 0 1-7-7V78"/></svg></div>
+<div class=qside><p class=qm id=qm aria-live=polite></p><button class="b p go" id=qim>Import image</button></div></section>
 
 <section class=s id=game>
 <div class=gt><button class="b ic" id=mn aria-label=Pause><svg class=ico><use href="#i-pause"/></svg></button><div class=gm><div class=tm id=tm>0:00</div><div class=gs id=gs></div></div><div class=gr><button class="b ic zh" id=zm aria-label="Zoom board"><svg class=ico><use href="#i-zoom"/></svg></button><button class="b ic" id=gset aria-label=Settings><svg class=ico><use href="#i-tune"/></svg></button></div></div>
@@ -94,7 +100,7 @@ try{var s=JSON.parse(localStorage.getItem('set')),t=s&&s.th,r=document.documentE
 <div class=ts2><div id=tbd class=bd role=grid aria-label="Practice board"></div><div class=tx><div class=chips id=tchips></div><button class="b sm hidden" id=thi><svg class=ico><use href="#i-hint"/></svg>Hint</button></div></div>
 <div class=tn><button class=b id=tbk>Back</button><button class="b p" id=tnx>Next</button></div></section>
 
-</div><div id=ov></div><input type=file id=bkf accept=".json,application/json" hidden>
+</div><div id=ov></div><input type=file id=bkf accept=".json,application/json" hidden><input type=file id=qrf accept="image/*" hidden>
 <script id=eng>
 /*ENGINE*/
 </script>

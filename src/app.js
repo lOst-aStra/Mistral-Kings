@@ -1,4 +1,4 @@
-const APP_VER='0.5.0',SCHEMA=5;
+const APP_VER='0.6.0',SCHEMA=5;
 const PL=['#a8bde0','#93d0d6','#d0f0fc','#a58f7e','#fdd5a8','#b8a8e8','#9ecb9a','#f29c9c','#e0b8e8','#f2dabc','#fd9e72','#f2e49c'],CN=['blue','teal','ice','mocha','apricot','violet','sage','rose','lilac','sand','orange','butter'],DN={E:'Easy',M:'Medium',H:'Hard',X:'Hell'},LV={E:'A gentle start: simple deductions, no guessing.',M:'A little more to think about.',H:'Group logic and careful what-ifs.',X:'Chains of what-ifs. Bring patience.'},TQ=['Check','Forced single','Propagation','Region to line','Line to region','Group confinement','Adjacency contradiction','Forcing chain'];
 const CR='<i></i><svg viewBox="0 0 24 24"><path d="M4 19h16l1.2-10-5 4L12 5 7.8 13l-5-4z"/></svg>';
 const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},IC=n=>'<svg class=ico><use href="#i-'+n+'"/></svg>';
@@ -6,7 +6,7 @@ const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(
 // ---- native bridge (Capacitor). Every call is optional: in a plain browser all of these are null. NOT tested on a device by Claude. ----
 const CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 const plug=n=>{try{if(!NAT)return null;if(CAP.Plugins&&CAP.Plugins[n])return CAP.Plugins[n];if(CAP.registerPlugin)return CAP.registerPlugin(n);return null}catch(e){return null}};
-const PA=plug('App'),PH=plug('Haptics'),PS=plug('Share'),PF=plug('Filesystem');
+const PA=plug('App'),PH=plug('Haptics'),PS=plug('Share'),PF=plug('Filesystem'),PKN=plug('Kings');
 const AR='<svg class=ar viewBox="0 0 18 10" aria-hidden=true><path d="M1.5 5h14M11.5 1.2 15.5 5l-4 3.8"/></svg>';   // arrow drawn as a picture, not a font character
 
 // ---- storage: same keys and shapes as before, so existing saves keep working. New keys: sel (last size/level). New settings fields get defaults. ----
@@ -36,7 +36,7 @@ let AC;const snd=k=>{if(!ST.snd)return;try{AC=AC||new(window.AudioContext||windo
 function wave(s){s.cells.forEach((c,i)=>{if(s.kg[i])c.style.setProperty('--w',(i/s.N|0)*80+'ms')});for(let i=0;i<44;i++){const e=E('b','cf');e.style.cssText='--x:'+Math.random()*100+'vw;--r:'+(Math.random()*720-360)+'deg;--t:'+(1.5+Math.random()*1.3)+'s;--c:'+PL[i%12]+';--s:'+(6+Math.random()*8)+'px';document.body.append(e);setTimeout(()=>e.remove(),3200)}}
 
 const dk=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),b=[30,36,46];return'#'+c.map((v,i)=>Math.round(v*.56+b[i]*.44).toString(16).padStart(2,'0')).join('')};
-function theme(){const d=ST.th=='dark'||ST.th=='sys'&&matchMedia('(prefers-color-scheme:dark)').matches,r=document.documentElement;r.dataset.t=d?'d':'l';r.dataset.side=ST.side=='l'?'l':'r';r.toggleAttribute('data-cb',!!ST.cb);PL.forEach((h,i)=>r.style.setProperty('--r'+i,d?dk(h):h));$('meta[name=theme-color]').content=d?'#161b22':'#f5f1ed';swCss(d)}
+function theme(){const d=ST.th=='dark'||ST.th=='sys'&&matchMedia('(prefers-color-scheme:dark)').matches,r=document.documentElement;r.dataset.t=d?'d':'l';r.dataset.side=ST.side=='l'?'l':'r';r.toggleAttribute('data-cb',!!ST.cb);PL.forEach((h,i)=>r.style.setProperty('--r'+i,d?dk(h):h));$('meta[name=theme-color]').content=d?'#161b22':'#f5f1ed';if(PKN)try{PKN.setBars({dark:d}).catch(()=>{})}catch(e){}swCss(d)}
 
 // ---- screens ----
 function show(n){if(n!='win'&&n!='game')vicClean();document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id==n||n=='win'&&e.id=='game'));scr=n}
@@ -323,7 +323,7 @@ let _bl=0;
 function handleBack(){const n=Date.now();if(n-_bl<350)return;_bl=n;
 if(VR&&VR.live){vsk=performance.now();VR.skip();return}if($('#ov').className){if(cancel){cancel();cancel=null}clo();return}
 if(scr=='home'){try{PA&&PA.exitApp&&PA.exitApp().catch(()=>{})}catch(e){}return}
-if(scr=='game'){pause();return}if(scr=='tut'){tBack();return}if(scr=='settings'){leaveSettings();return}home()}
+if(scr=='scan'){SCAN.close();return}if(scr=='game'){pause();return}if(scr=='tut'){tBack();return}if(scr=='settings'){leaveSettings();return}home()}
 if(PA)try{PA.addListener('backButton',handleBack).catch(()=>{})}catch(e){}
 document.addEventListener('backbutton',handleBack,false);
 addEventListener('keydown',e=>{if(e.key=='Escape'||e.keyCode==4)handleBack()});
